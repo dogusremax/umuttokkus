@@ -25,7 +25,7 @@ a{color:var(--yazi)}
 .kv div{display:flex;flex-direction:column;gap:2px}.kv b{color:#fff;font-size:15px}
 .kapak .sayin{margin:18px 0 0;font-size:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
 .kim{margin-top:14px;display:flex;align-items:center;gap:12px}
-.foto{flex:none;width:56px;height:56px;border-radius:999px;border:1.5px dashed #6f82a0;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#a9b6c9;text-align:center;line-height:1.15;overflow:hidden}
+.foto{flex:none;width:56px;height:56px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#a9b6c9;text-align:center;line-height:1.15;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover}
 .kim b{display:block;font-size:15px}.kim span{display:block;font-size:12.5px;color:#c3cedd}.kim em{display:block;font-style:normal;font-size:12.5px;color:var(--altin2);font-weight:600}
 .deger{margin:-52px 14px 0;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(10,29,54,.12);padding:18px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
@@ -66,8 +66,8 @@ h2{margin:0 4px;font:800 19px Archivo,sans-serif}
 .ozl b{font-size:15px}.ozl span{font-size:13.5px;color:var(--gri);line-height:1.45}
 .etk{font-size:11.5px;color:var(--gri);font-weight:600;letter-spacing:.04em}
 .kisisel{background:var(--lac);border-radius:20px;overflow:hidden;color:#fff}
-.kisisel .ft{height:220px;margin:14px 14px 0;border-radius:14px;border:1.5px dashed #6f82a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#a9b6c9;text-align:center;overflow:hidden}
-.kisisel .ft img{width:100%;height:100%;object-fit:cover}
+.kisisel .ft{height:300px;margin:14px 14px 0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#a9b6c9;text-align:center;overflow:hidden}
+.kisisel .ft img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .kisisel .ic{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
 .kisisel h2{margin:0;font:800 23px/1.18 Archivo,sans-serif;letter-spacing:-.015em}
 .kisisel p{margin:0;font-size:15px;line-height:1.6;color:#d6deea}
@@ -95,14 +95,14 @@ footer{padding:22px 18px 0;font-size:12px;color:var(--gri);line-height:1.55;disp
 <script>
 (()=>{
 const API=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)?'/dt':'https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
-const TEL='+905330387485',TELY='0533 038 74 85',WA='902163151515',FOTO='';   // FOTO: Umut Tokkuş'un gerçek profesyonel fotoğrafı (eklenecek; yapay zekâ görseli kullanılmaz)
+const TEL='+905330387485',TELY='0533 038 74 85',WA='902163151515',FOTO='/assets/img/umut-tokkus.jpg',FOTO_YUZ='/assets/img/umut-tokkus-yuz.jpg';   // Umut Tokkuş'un gerçek profesyonel fotoğrafı
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tam=n=>Math.round(n).toLocaleString('tr-TR')+' TL',mil=n=>(Math.round(n/1e4)/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tarih=d=>{if(!d)return '—';const[y,m,g]=String(d).slice(0,10).split('-');return `${+g} ${AY[m-1]} ${y}`};
 const T=location.hash.slice(1).replace(/[^a-f0-9]/g,'').slice(0,24);
 const api=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd'},b))}).then(r=>r.json());
 const aksiyon=(tip,ek)=>{try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd',islem:'fkAksiyon',t:T,tip},ek||{})),keepalive:true})}catch(e){}};
-const foto=(cls,kucuk)=>FOTO?`<div class="${cls}"><img src="${FOTO}" alt="Umut Tokkuş"></div>`:kucuk?`<div class="${cls}">GERÇEK<br>FOTOĞRAF</div>`:`<div class="${cls}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9b6c9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span style="font-size:12.5px;font-weight:600">Umut Tokkuş'un gerçek profesyonel fotoğrafı</span><span style="font-size:11.5px">daha sonra eklenecek</span></div>`;
+const foto=(cls,kucuk)=>FOTO?`<div class="${cls}"><img src="${kucuk?FOTO_YUZ:FOTO}" alt="Umut Tokkuş"${kucuk?'':' loading="lazy"'}></div>`:kucuk?`<div class="${cls}">GERÇEK<br>FOTOĞRAF</div>`:`<div class="${cls}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9b6c9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span style="font-size:12.5px;font-weight:600">Umut Tokkuş'un gerçek profesyonel fotoğrafı</span><span style="font-size:11.5px">daha sonra eklenecek</span></div>`;
 const OZL=[['Cephe','Güney ve doğu cepheler gün ışığı nedeniyle alıcıların öncelikli tercihidir.'],['Manzara','Açık manzara ve kalıcı görüş, aynı sitede fiyatı belirgin biçimde ayırır.'],['Kat','Ara ve yüksek katlar ile giriş katı arasında fiyat farkı oluşur.'],['Balkon ve teras','Kullanılabilir dış alan, özellikle aileler için değeri artırır.'],['İç kondisyon','Tadilat, malzeme kalitesi ve bakım, alıcının ödeyeceği fiyatı doğrudan etkiler.'],['Otopark','Kapalı ve tapulu otopark hakkı satışta önemli bir avantajdır.'],['Site özellikleri','Sosyal alanlar, güvenlik ve aidat düzeyi alıcı kararını etkiler.']];
 let D=null,tumu=false,fiyatGirdi='',haber=false;
 function ciz(){const m=D.mulk,s=(D.tahmin&&D.tahmin.satis)||{yeterli:false,n:0},k=D.tahmin&&D.tahmin.kira,GA=D.tahmin&&D.tahmin.getiriAralik;

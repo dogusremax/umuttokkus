@@ -82,7 +82,7 @@ h2{margin:0;font:800 21px/1.2 Archivo,sans-serif}
 .premium{margin-top:12px;background:var(--lac);border-radius:18px;padding:18px 16px 18px 20px;color:#fff;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
 .premium:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--altin)}
 .premium .kim{display:flex;align-items:center;gap:12px}
-.foto{flex:none;width:48px;height:48px;border-radius:999px;border:1.5px dashed #6f82a0;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#a9b6c9;text-align:center;line-height:1.1;overflow:hidden}
+.foto{flex:none;width:48px;height:48px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#a9b6c9;text-align:center;line-height:1.1;overflow:hidden}
 .foto img{width:100%;height:100%;object-fit:cover}
 .premium .ek{font:800 10.5px Archivo,sans-serif;letter-spacing:.16em;color:var(--altin2)}
 .premium h3{margin:0;font:800 20px/1.2 Archivo,sans-serif}
@@ -216,7 +216,7 @@ const EK={
     <div class="rozetler"><span>Veri kalitesi: <b>${esc(s.kalite)} · ${s.n} emsal</b></span><span>Veri: <b>${esc(tarih(s.veriTarihi))}</b></span></div></div>
    ${s.bayat?`<div class="uyari">İlan verisi ${esc(tarih(s.veriTarihi))} tarihli; birkaç gündür güncellenemedi.</div>`:''}
    <span class="kucuk" style="margin-top:-4px">Aynı sitedeki benzer dairelerin ilan fiyatlarından hesaplanır; satış fiyatı ya da ekspertiz değeri değildir.</span></div>
-   <div class="premium"><div class="kim"><div class="foto">FOTO<br>ALANI</div><div style="display:flex;flex-direction:column;gap:2px"><span class="ek">KİŞİYE ÖZEL DANIŞMANLIK RAPORU</span><span style="font-size:12.5px;color:#c3cedd">Umut Tokkuş · RE/MAX Doğuş Broker</span></div></div>
+   <div class="premium"><div class="kim"><div class="foto"><img src="/assets/img/umut-tokkus-yuz.jpg" alt="Umut Tokkuş"></div><div style="display:flex;flex-direction:column;gap:2px"><span class="ek">KİŞİYE ÖZEL DANIŞMANLIK RAPORU</span><span style="font-size:12.5px;color:#c3cedd">Umut Tokkuş · RE/MAX Doğuş Broker</span></div></div>
     <h3>Peki, daireniz rakiplerine göre nerede?</h3>
     ${[['Rakip daireleriniz','Benzer daireler hangi fiyatlardan satışta?'],['Fiyat konumunuz','Mülkünüz piyasada nerede?'],['Piyasa hareketleri','İlanlar ne kadar süredir alıcı bekliyor?']].concat(k&&k.yeterli?[['Kira potansiyeliniz','Yeterli kiralık veri olduğu için dahil']]:[]).map(v=>`<div class="madde">${IK.tik('#d9b66a')}<div><b>${v[0]}</b><span>${v[1]}</span></div></div>`).join('')}</div>`},
  sonucB(){const s=S.sonuc&&S.sonuc.satis;
