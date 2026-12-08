@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kişiye özel değer analizi · Umut Tokkuş</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0a1d36">
+<link rel="icon" href="https://dogusportal.com/assets/app-ikon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#0a1d36;--lac2:#0f2a4d;--yazi:#0c1a2e;--gri:#5d636e;--gri2:#3d434c;--zemin:#f4f5f7;--cizgi:#eef0f3;--altin:#b9892f;--altin2:#d9b66a;--kirmizi:#c8102e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--zemin);color:var(--yazi);font:16px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit}input{font:inherit;color:var(--yazi)}
+a{color:var(--yazi)}
+.s{max-width:480px;margin:0 auto;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.kapak{background:var(--lac);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 70px}
+.kapak .m{font:800 13px Archivo,sans-serif;letter-spacing:.18em;display:flex;gap:8px;align-items:center}.kapak .m i{width:1px;height:12px;background:rgba(255,255,255,.4)}
+.kapak h1{margin:22px 0 14px;font:800 27px/1.1 Archivo,sans-serif;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:12.5px;color:#a9b6c9}
+.kv div{display:flex;flex-direction:column;gap:2px}.kv b{color:#fff;font-size:15px}
+.kapak .sayin{margin:18px 0 0;font-size:14px;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+.kim{margin-top:14px;display:flex;align-items:center;gap:12px}
+.foto{flex:none;width:56px;height:56px;border-radius:999px;border:1.5px dashed #6f82a0;display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#a9b6c9;text-align:center;line-height:1.15;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.kim b{display:block;font-size:15px}.kim span{display:block;font-size:12.5px;color:#c3cedd}.kim em{display:block;font-style:normal;font-size:12.5px;color:var(--altin2);font-weight:600}
+.deger{margin:-52px 14px 0;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(10,29,54,.12);padding:18px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
+.deger .ust{font-size:12.5px;color:var(--gri)}
+.deger .ara{font:800 27px Archivo,sans-serif;letter-spacing:-.02em}
+.ref{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--gri2)}.ref b{font-size:17px;color:var(--yazi);white-space:nowrap}
+.rz{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--gri2)}.rz span{background:var(--zemin);border-radius:6px;padding:4px 8px}
+.plot{position:relative;height:44px;margin:4px 6px 0}
+.plot .hat{position:absolute;left:0;right:0;top:21px;height:2px;background:#dfe3e9}
+.plot .bant{position:absolute;top:17px;height:10px;border-radius:5px;background:var(--lac2)}
+.plot .orta{position:absolute;top:6px;width:2px;height:32px;background:var(--kirmizi)}
+.plot .n{position:absolute;top:16px;width:12px;height:12px;margin-left:-6px;border-radius:999px;border:2px solid var(--lac2);background:#fff}
+.plot .n.pas{border-color:#9aa6b6}
+.plot .sen{position:absolute;top:0;width:0;height:0;margin-left:-7px;border:7px solid transparent;border-top:9px solid var(--altin)}
+.olcek{display:flex;justify-content:space-between;font-size:11.5px;color:var(--gri)}.olcek b{color:var(--kirmizi)}
+.kk{font-size:12.5px;color:var(--gri);line-height:1.5}
+.netlestir{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--cizgi);padding-top:12px;text-decoration:none;color:var(--lac2);font-weight:700;font-size:14px}
+section{padding:24px 14px 0;display:flex;flex-direction:column;gap:10px}
+h2{margin:0 4px;font:800 19px Archivo,sans-serif}
+.k{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.metin{font-size:14.5px;color:var(--gri2);line-height:1.55;margin:0}
+.fiyat{display:flex;align-items:center;gap:8px;height:52px;border-radius:12px;border:1.5px solid #cfd6df;padding:0 14px}
+.fiyat input{flex:1;border:0;outline:0;font-size:17px;background:transparent;min-width:0}
+.yorum{background:#fff7e6;border-radius:10px;padding:10px 12px;font-size:14px;color:#3d2f0c;line-height:1.5}
+.g4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g4>div{background:#fff;border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:3px}
+.g4 span{font-size:12px;color:var(--gri)}.g4 b{font:800 21px Archivo,sans-serif}
+.liste{background:#fff;border-radius:14px;overflow:hidden}
+.ilan{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--cizgi)}
+.ilan b{font-size:14px}.ilan span{font-size:12px;color:var(--gri)}
+.ilan .sag{display:flex;flex-direction:column;gap:5px;align-items:flex-end;flex:none}
+.damga{display:inline-flex;align-items:center;gap:5px;transform:rotate(-3deg);border:1px solid;border-radius:4px;padding:2px 6px 2px 5px;font:700 10px Archivo,sans-serif;letter-spacing:.1em;white-space:nowrap}
+.damga:before{content:"";width:5px;height:5px;border-radius:999px;background:currentColor}
+.tum{height:46px;border-radius:12px;border:1.5px solid var(--lac2);background:#fff;color:var(--lac2);font:700 14.5px Archivo,sans-serif}
+.satir{display:flex;justify-content:space-between;gap:10px}.satir span{font-size:13.5px;color:var(--gri2)}.satir b{font-size:15px;white-space:nowrap}
+.ozl{background:#fff;border-radius:14px;padding:4px 16px}
+.ozl div{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--cizgi)}.ozl div:last-child{border:0}
+.ozl b{font-size:15px}.ozl span{font-size:13.5px;color:var(--gri);line-height:1.45}
+.etk{font-size:11.5px;color:var(--gri);font-weight:600;letter-spacing:.04em}
+.kisisel{background:var(--lac);border-radius:20px;overflow:hidden;color:#fff}
+.kisisel .ft{height:220px;margin:14px 14px 0;border-radius:14px;border:1.5px dashed #6f82a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#a9b6c9;text-align:center;overflow:hidden}
+.kisisel .ft img{width:100%;height:100%;object-fit:cover}
+.kisisel .ic{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.kisisel h2{margin:0;font:800 23px/1.18 Archivo,sans-serif;letter-spacing:-.015em}
+.kisisel p{margin:0;font-size:15px;line-height:1.6;color:#d6deea}
+.imza{border-left:2px solid var(--altin);padding-left:10px}.imza b{display:block;font-size:14.5px}.imza span{font-size:12.5px;color:#a9b6c9}
+.ana{margin-top:4px;min-height:56px;border-radius:14px;background:#fff;color:var(--lac);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Archivo,sans-serif}
+.ana b{font-size:16.5px}.ana small{font:500 11.5px Figtree,sans-serif;color:var(--gri)}
+.wa{height:50px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font:700 15px Archivo,sans-serif}
+.not{text-align:center;font-size:12.5px;color:#a9b6c9}
+.tercih{margin-top:12px;background:#fff;border-radius:14px;padding:4px 14px}
+.tercih button,.tercih a{width:100%;background:none;border:0;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;text-decoration:none}
+.tercih a{border-top:1px solid var(--cizgi)}
+.tercih b{display:block;font-size:15px}.tercih span{display:block;font-size:13px;color:var(--gri)}
+.anah{flex:none;width:46px;height:28px;border-radius:999px;background:#cfd6df;position:relative}.anah:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:999px;background:#fff;transition:left .15s}
+.anah.on{background:#1f6b45}.anah.on:after{left:21px}
+footer{padding:22px 18px 0;font-size:12px;color:var(--gri);line-height:1.55;display:flex;flex-direction:column;gap:8px}footer b{color:var(--gri2)}
+.kod{display:inline-block;font:800 15px Archivo,sans-serif;letter-spacing:.2em;background:#fff;border-radius:8px;padding:6px 10px;color:var(--yazi)}
+.bos{padding:80px 24px;text-align:center;color:var(--gri2)}.bos b{display:block;font:800 14px Archivo,sans-serif;letter-spacing:.16em;color:var(--yazi);margin-bottom:12px}
+.yukle{display:flex;align-items:center;justify-content:center;gap:10px;padding:120px 0;color:var(--gri)}
+.donen{width:20px;height:20px;border-radius:999px;border:2.5px solid #cfd6df;border-top-color:var(--lac2);animation:don .8s linear infinite}@keyframes don{to{transform:rotate(360deg)}}
+.test{background:#b9892f;color:#fff;text-align:center;font:700 11px Archivo,sans-serif;letter-spacing:.12em;padding:5px}
+</style>
+</head>
+<body>
+<div class="s" id="s"><div class="yukle"><span class="donen"></span>Raporunuz hazırlanıyor…</div></div>
+<script>
+(()=>{
+const API=/^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname)?'/dt':'https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
+const TEL='+905330387485',TELY='0533 038 74 85',WA='902163151515',FOTO='';   // FOTO: Umut Tokkuş'un gerçek profesyonel fotoğrafı (eklenecek; yapay zekâ görseli kullanılmaz)
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tam=n=>Math.round(n).toLocaleString('tr-TR')+' TL',mil=n=>(Math.round(n/1e4)/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tarih=d=>{if(!d)return '—';const[y,m,g]=String(d).slice(0,10).split('-');return `${+g} ${AY[m-1]} ${y}`};
+const T=location.hash.slice(1).replace(/[^a-f0-9]/g,'').slice(0,24);
+const api=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd'},b))}).then(r=>r.json());
+const aksiyon=(tip,ek)=>{try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd',islem:'fkAksiyon',t:T,tip},ek||{})),keepalive:true})}catch(e){}};
+const foto=(cls,kucuk)=>FOTO?`<div class="${cls}"><img src="${FOTO}" alt="Umut Tokkuş"></div>`:kucuk?`<div class="${cls}">GERÇEK<br>FOTOĞRAF</div>`:`<div class="${cls}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a9b6c9" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span style="font-size:12.5px;font-weight:600">Umut Tokkuş'un gerçek profesyonel fotoğrafı</span><span style="font-size:11.5px">daha sonra eklenecek</span></div>`;
+const OZL=[['Cephe','Güney ve doğu cepheler gün ışığı nedeniyle alıcıların öncelikli tercihidir.'],['Manzara','Açık manzara ve kalıcı görüş, aynı sitede fiyatı belirgin biçimde ayırır.'],['Kat','Ara ve yüksek katlar ile giriş katı arasında fiyat farkı oluşur.'],['Balkon ve teras','Kullanılabilir dış alan, özellikle aileler için değeri artırır.'],['İç kondisyon','Tadilat, malzeme kalitesi ve bakım, alıcının ödeyeceği fiyatı doğrudan etkiler.'],['Otopark','Kapalı ve tapulu otopark hakkı satışta önemli bir avantajdır.'],['Site özellikleri','Sosyal alanlar, güvenlik ve aidat düzeyi alıcı kararını etkiler.']];
+let D=null,tumu=false,fiyatGirdi='',haber=false;
+function ciz(){const m=D.mulk,s=(D.tahmin&&D.tahmin.satis)||{yeterli:false,n:0},k=D.tahmin&&D.tahmin.kira,GA=D.tahmin&&D.tahmin.getiriAralik;
+ const E=s.emsaller||[],katY=m.kat?(/^\d+$/.test(m.kat)?m.kat+'. kat':m.kat==='giris'?'Giriş / bahçe':m.kat):'—';
+ let h=D.test?'<div class="test">ÖNİZLEME · TEST</div>':'';
+ h+=`<header class="kapak"><div class="m">UMUT TOKKUŞ<i></i>FİKİRTEPE</div><h1>Gayrimenkulünüzün değer analizi</h1>
+  <div class="kv"><div style="grid-column:1/-1">Site<b>${esc(m.site)}</b></div><div>Oda<b>${esc(m.oda)}</b></div><div>Brüt m²<b>${m.m2||'—'} m²</b></div><div>Kat<b>${esc(katY)}</b></div><div>Rapor tarihi<b>${tarih(D.bugun)}</b></div></div>
+  <p class="sayin">Sayın ${esc(m.hitap||'mülk sahibi')} için özel olarak hazırlanmıştır.</p>
+  <div class="kim">${foto('foto',1)}<div><b>Umut Tokkuş</b><span>RE/MAX Doğuş Broker · 24 yıllık gayrimenkul deneyimi</span><em>Fikirtepe bölge uzmanı</em></div></div></header>`;
+ if(s.yeterli){const v=E.map(e=>e.tlm2),mn=Math.min(...v),mx=Math.max(...v),pad=(mx-mn)*0.08||mn*0.05,lo=mn-pad,hi=mx+pad,x=t=>((t-lo)/(hi-lo)*100).toFixed(1)+'%';
+  const kendi=fiyatGirdi&&m.m2?fiyatGirdi/m.m2:0;
+  h+=`<div class="deger"><div><div class="ust">Tahmini değer aralığı · ilan bazlı</div><div class="ara">${mil(s.alt)} – ${mil(s.ust)} milyon TL</div></div>
+   <div class="ref"><span>Referans değer (ortanca emsal)</span><b>${tam(s.referans)}</b></div>
+   <div class="rz"><span>Emsal veri kalitesi: <b>${esc(s.kalite)}</b></span><span>Veri tarihi: <b>${tarih(s.veriTarihi)}</b></span><span>${s.n} emsal</span></div>
+   <div class="plot" role="img" aria-label="Emsallerin m² fiyat dağılımı"><div class="hat"></div><div class="bant" style="left:${x(s.m2Alt)};width:calc(${x(s.m2Ust)} - ${x(s.m2Alt)})"></div><div class="orta" style="left:${x(s.m2Medyan)}"></div>${E.map(e=>`<div class="n ${e.aktif?'':'pas'}" style="left:${x(e.tlm2)}" title="${e.tlm2.toLocaleString('tr-TR')} TL/m²"></div>`).join('')}${kendi&&kendi>=lo&&kendi<=hi?`<div class="sen" style="left:${x(kendi)}" title="Sizin fiyatınız"></div>`:''}</div>
+   <div class="olcek"><span>${Math.round(mn).toLocaleString('tr-TR')} TL/m²</span><b>ortanca ${s.m2Medyan.toLocaleString('tr-TR')}</b><span>${Math.round(mx).toLocaleString('tr-TR')} TL/m²</span></div>
+   ${s.bayat?`<div class="yorum">İlan verisi ${tarih(s.veriTarihi)} tarihli; birkaç gündür güncellenemedi.</div>`:''}
+   <span class="kk">Her nokta gerçek bir emsalin m² fiyatıdır; gri noktalar yayından kalkmış ilanlardır. Koyu bant değer aralığı, kırmızı çizgi referans değerdir.</span>
+   <a class="netlestir" href="tel:${TEL}" data-ak="gorusme">Rakamı yerinde netleştirelim · ücretsiz<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`;
+  // piyasa konumu
+  const alti=kendi?E.filter(e=>e.tlm2<kendi).length:0,yorum=!kendi?'':`Fiyatınızın m² karşılığı ${Math.round(kendi).toLocaleString('tr-TR')} TL. Raporunuzdaki ${E.length} benzer ilanın ${alti} tanesinden yüksek, ${E.length-alti} tanesinden düşük`+(fiyatGirdi<s.alt?'; değer aralığının altında kalıyor.':fiyatGirdi>s.ust?'; değer aralığının üstünde kalıyor.':'; değer aralığının içinde.');
+  h+=`<section><h2>Mülkünüzün piyasa konumu</h2><div class="k"><p class="metin">Satış fiyatınızı bilmiyoruz; bu yüzden fiyatınız hakkında yorum yapmıyoruz. İsterseniz fiyatınızı yazın, raporunuzdaki ${E.length} benzer ilanın arasında nerede durduğunu görün.</p>
+   <label class="fiyat"><input id="fiyat" inputmode="numeric" placeholder="ör. 14.500.000" value="${fiyatGirdi?fiyatGirdi.toLocaleString('tr-TR'):''}" aria-label="Fiyatınız"><span style="color:var(--gri);font-weight:600">TL</span></label>${yorum?`<div class="yorum">${esc(yorum)}</div>`:''}<span class="kk">Yazdığınız fiyat kaydedilmez; yalnız bu ekranda kullanılır.</span></div></section>`;
+  // piyasa özeti
+  h+=`<section><h2>Piyasa özeti</h2><div class="g4"><div><span>Kullanılan emsal</span><b>${s.n}</b><span>${s.ayiklanan?s.ayiklanan+' ilan ayıklandı':'ayıklanan ilan yok'}</span></div>
+   <div><span>Ortanca m² fiyatı</span><b>${s.m2Medyan.toLocaleString('tr-TR')} TL</b><span>ilan fiyatı</span></div>
+   <div><span>Aktif / yayından kalkan</span><b>${s.aktif} / ${s.kalkan}</b><span>${s.kalkanOrtGun!=null?'kalkanlar ort. '+s.kalkanOrtGun+' gün yayında':'son 90 gün'}</span></div>
+   <div><span>Son 30 gün</span><b>${s.dusen} ↓ · ${s.yukselen} ↑</b><span>fiyat değişikliği</span></div></div>
+   <span class="kk" style="margin:0 4px">Yayından kalkan bir ilanın satıldığı bilinmez; satılmış sayılmaz.</span></section>`;
+  // rakip daireler
+  const sira=E.slice().sort((a,b)=>(b.aktif-a.aktif)||(a.fiyat-b.fiyat)),gor=tumu?sira:sira.slice(0,3);
+  h+=`<section><h2>Rakip daireler</h2><div class="liste">${gor.map(e=>`<div class="ilan"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>${e.m2} m²${e.kat?' · '+esc(/^\d/.test(e.kat)?e.kat.replace(/\s*Kat$/i,'. kat').replace('..','.'):e.kat):''}</b><span>${e.tlm2.toLocaleString('tr-TR')} TL/m²</span></div>
+    <div class="sag"><b>${tam(e.fiyat)}</b>${e.gun!=null?`<span class="damga" style="color:${e.aktif?'#c8102e':'#7a808a'}">${e.aktif?e.gun+' GÜNDÜR YAYINDA':e.gun+' GÜN YAYINDA KALDI'}</span>`:''}</div></div>`).join('')}</div>
+   ${sira.length>3?`<button class="tum" data-a="tum">${tumu?'Daha az göster':'Tüm emsalleri göster ('+sira.length+')'}</button>`:''}</section>`;
+  if(k&&k.yeterli)h+=`<section><h2>Kira ve brüt getiri</h2><div class="k"><div class="satir"><span>Tahmini aylık kira</span><b>${k.alt.toLocaleString('tr-TR')} – ${k.ust.toLocaleString('tr-TR')} TL</b></div>${GA?`<div class="satir"><span>Brüt kira getirisi</span><b>%${String(GA.alt).replace('.',',')} – %${String(GA.ust).replace('.',',')}</b></div>`:''}<span class="kk">Brüt getiridir; vergi, aidat, bakım ve boş kalma süresi dahil değildir. Yeterli kiralık veri yoksa bu bölüm gösterilmez.</span></div></section>`;
+ } else {
+  h+=`<div class="deger"><div class="ust">Ön değerlendirme</div><div style="font:800 22px/1.15 Archivo,sans-serif">Size tahmini bir rakam vermek istemiyorum.</div><p class="metin">Sitenizdeki güncel emsal sayısı şu anda güvenilir bir değerleme için yeterli değil (${s.n||0} uyumlu ilan). Dairenizi yerinde görüp size özel bir değerlendirme hazırlayabilirim.</p>
+   <a class="netlestir" href="tel:${TEL}" data-ak="gorusme">Kişisel değerlendirme isteyin · ücretsiz<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a4d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>`;
+ }
+ h+=`<section><h2>Yerinde incelenmesi gerekenler</h2><span class="metin" style="margin:-4px 4px 0">Aynı sitedeki iki daire arasındaki fiyat farkını çoğu zaman bu özellikler belirler. İlan verisi bunları göremez.</span><div class="ozl">${OZL.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div></section>`;
+ if(s.yeterli){const fark=s.kalkanOrtGun;h+=`<section><div style="display:flex;align-items:baseline;justify-content:space-between;margin:0 4px"><h2 style="margin:0">Mülkünüz hakkında ön değerlendirme</h2></div><div class="k"><p class="metin" style="font-size:15px;line-height:1.65;color:#2b3038">Sitenizde benzer büyüklükte ${s.n} ilan inceledik; dairenizin tahmini aralığı ${mil(s.alt)} – ${mil(s.ust)} milyon TL. ${s.kalkan?`İlanların ${s.kalkan}'${s.kalkan===1?'i':'ü'} ${fark!=null?'ortalama '+fark+' gün içinde ':''}yayından kalkmış, `:''}${s.aktif} ilan alıcı bekliyor.${s.dusen?` Son 30 günde ${s.dusen} ilanda fiyat indirimi görüldü.`:''} Cephe, manzara ve iç kondisyon bilinmediği için kesin değer yerinde incelemeyle netleşir.</p><span class="etk">Sistem verilerinden otomatik hazırlanmıştır · yeni fiyat üretmez</span></div></section>`}
+ h+=`<section style="padding-top:28px"><div class="kisisel">${foto('ft')}<div class="ic"><h2>Rakamlar başlangıçtır. Mülkünüzü özel yapan detaylardır.</h2>
+   <p>Satmayı düşünmeseniz bile mülkünüzün değerini birlikte daha doğru belirleyebiliriz. Dairenizi yerinde görmek ve size özel görüşlerimi paylaşmak isterim.</p>
+   <div class="imza"><b>Umut Tokkuş</b><span>RE/MAX Doğuş Broker · 24 yıllık deneyim · Fikirtepe bölge uzmanı</span></div>
+   <a class="ana" href="tel:${TEL}" data-ak="gorusme"><b>Ücretsiz yerinde değerlendirme iste</b><small>${TELY}</small></a>
+   <a class="wa" href="https://wa.me/${WA}?text=${encodeURIComponent('Merhaba Umut Bey, '+m.site+' '+m.oda+' dairem için yerinde değerlendirme istiyorum.')}" target="_blank" rel="noopener" data-ak="whatsapp">WhatsApp'tan görüşelim</a>
+   <span class="not">Herhangi bir satış veya sözleşme zorunluluğu yoktur.</span></div></div>
+  <div class="tercih"><button data-a="haber"><span><b>Değerim değişirse haber ver</b><span>Ayrı izin · ayda en fazla bir bildirim</span></span><span class="anah ${haber?'on':''}"></span></button>
+   ${D.satisTakip?`<a href="/satis/#${T}"><span><b>Satış sürecimi takip et</b><span>Rakip ilanlar haftalık · isteğe bağlı</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0f2a4d" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`:''}</div></section>`;
+ h+=`<footer>${D.kod?`<span><b>Bağlantınızı WhatsApp’tan alın:</b> <a href="https://wa.me/${WA}?text=${encodeURIComponent('Gayrimenkulüm kodum: '+D.kod)}" target="_blank" rel="noopener">bu kodu kendi telefonunuzdan bize yazın</a> <span class="kod">${esc(D.kod)}</span></span>`:''}
+  <span><b>Yöntem:</b> ${esc((D.tahmin&&D.tahmin.yontem)||'')}</span><span>${esc((D.tahmin&&D.tahmin.uyari)||'')}</span>
+  <span>Veri tarihi ${tarih(s.veriTarihi)} · analiz ${tarih(D.bugun)}. İlan bazlı değerlemedir; resmî ekspertiz raporu değildir.</span>
+  <span>Bu bağlantı yalnız size özeldir, arama motorlarında görünmez. Umut Tokkuş · RE/MAX Doğuş Broker · ${TELY}</span></footer>`;
+ $('s').innerHTML=h;
+ const f=$('fiyat');if(f)f.oninput=()=>{const n=+f.value.replace(/\D/g,'');const p=f.selectionStart;fiyatGirdi=n>=300000?n:0;if(fiyatGirdi||!f.value){ciz();const g=$('fiyat');g.focus();try{g.setSelectionRange(g.value.length,g.value.length)}catch(e){}}};
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');const ak=e.target.closest('[data-ak]');if(ak)aksiyon(ak.dataset.ak);if(!a)return;
+ if(a.dataset.a==='tum'){tumu=!tumu;ciz()}
+ if(a.dataset.a==='haber'){haber=!haber;ciz();aksiyon('degerguncel',haber?{}:{kapat:true})}});
+if(!T){$('s').innerHTML='<div class="bos"><b>UMUT TOKKUŞ</b>Bu bağlantı geçersiz. Size özel bağlantınızı WhatsApp’tan isteyebilirsiniz: <a href="https://wa.me/'+WA+'">0216 315 15 15</a></div>';return}
+api({islem:'fkGor',t:T}).then(j=>{if(!j.ok){$('s').innerHTML=`<div class="bos"><b>UMUT TOKKUŞ</b>${esc(j.hata||'Rapor bulunamadı.')}<br><br><a href="tel:${TEL}">${TELY}</a></div>`;return}D=j;haber=!!(j.abone&&j.abone.deger);ciz()})
+ .catch(()=>{$('s').innerHTML=`<div class="bos"><b>UMUT TOKKUŞ</b>Bağlantı kurulamadı. Lütfen sayfayı yenileyin.</div>`});
+})();
+</script>
+</body>
+</html>
