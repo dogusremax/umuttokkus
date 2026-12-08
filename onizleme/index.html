@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
 <title>Ücretsiz ön değerlendirme · Umut Tokkuş</title>
 <meta name="description" content="Fikirtepe'deki dairenizin değerini 3 kısa soruda öğrenin. Ücretsiz, satış zorunluluğu yok.">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a1d36">
 <link rel="icon" href="https://dogusportal.com/assets/app-ikon-192.png">
@@ -54,6 +54,7 @@ h2{margin:0;font:800 21px/1.2 Archivo,sans-serif}
 .etaplar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
 .cip{height:46px;border-radius:10px;border:1.5px solid var(--cizgi);background:#fff;font:700 15px Archivo,sans-serif}
 .cip.sec{border-color:var(--lac2);background:var(--lac2);color:#fff}
+.odalar.kul{grid-template-columns:1fr 1fr 1.6fr}
 .odalar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .odalar .cip{height:66px;border-radius:12px;font:800 19px Archivo,sans-serif}
 .genis{height:48px;border-radius:12px;border:1.5px solid #cfd6df;background:#fff;font-size:15px;font-weight:600}
@@ -210,6 +211,8 @@ const EK={
     ${S.m2Hata?'<span class="hata">Devam etmek için brüt metrekareyi yazın (20–800).</span>':''}</div>
    <div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Kat <i>(isteğe bağlı)</i></span>
     <div class="kat"><label class="${S.kat?'on':''}"><input id="kat" value="${esc(S.kat)}" inputmode="numeric" placeholder="ör. 17" aria-label="Kat numarası"><span style="flex:none;font-size:14px;color:#5d636e">. kat</span></label><button class="${S.giris?'sec':''}" data-a="giris">Giriş / bahçe</button></div></div>
+   <div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Daireniz şu an <i>(isteğe bağlı)</i></span>
+    <div class="odalar kul">${['Boş','Kiracılı','Kendim oturuyorum'].map(k=>`<button class="cip ${S.kullanim===k?'sec':''}" data-a="kul" data-v="${k}">${k}</button>`).join('')}</div></div>
    ${S.hata?`<div class="uyari">${esc(S.hata)}</div>`:''}</div>`},
  sonucA(){const s=S.sonuc.satis,k=S.sonuc.kira;
   return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">ÖN DEĞERLENDİRME</span><h2 style="font-size:19px;margin-top:2px">${esc(S.sonuc.proje.ad)}</h2><span>${esc([S.oda,S.m2+' m² brüt',katAd()].filter(Boolean).join(' · '))}</span></div>
@@ -276,6 +279,7 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]
   if(a==='oda'){S.oda=v;git('m2');return}
   if(a==='m2-'||a==='m2+'){const x=(+S.m2||(S.oda==='1+1'?60:S.oda==='2+1'?95:S.oda==='3+1'?130:S.oda==='4+1'?170:210));S.m2=String(Math.max(20,Math.min(800,x+(a==='m2+'?5:-5))));S.m2Hata=false;ciz();return}
   if(a==='giris'){S.giris=!S.giris;if(S.giris)S.kat='';ciz();return}
+  if(a==='kul'){S.kullanim=S.kullanim===v?'':v;ciz();return}
   if(a==='niyet'){S.niyet=S.niyet===v?'':v;ciz();return}
   if(a==='zaman'){S.zaman=S.zaman===v?'':v;ciz();if(S.zaman&&S.talep&&S.talep.a)api({islem:'fkTalepEk',a:S.talep.a,zaman:S.zaman}).catch(()=>{});return}
   if(a==='gec'){S.niyet='';return niyetBitir()}
@@ -287,14 +291,14 @@ async function ileri(){const E=S.ekran;
   if(E==='oda')return git('m2');
   if(E==='m2'){if(!(+S.m2>=20&&+S.m2<=800)){S.m2Hata=true;return ciz()}
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
-    olay('analizBasla');S.yuk=true;S.hata='';ciz();let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
+    olay('analizBasla');S.yuk=true;S.hata='';ciz();let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
     S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
     S.sonuc=r.sonuc;S.sonuc.proje=r.proje;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
   if(E==='sonucA'||E==='sonucB')return git('kayit');
   if(E==='kayit')return kaydet();
   if(E==='niyet')return niyetBitir()}
 async function kaydet(){if(S.yuk)return;S.yuk=true;S.hata='';ciz();const y=yetersizYol(),web=($('web')||{}).value||'';
-  const ortak={ad:S.ad.trim(),tel:S.tel,izin:S.izin,pazarlama:S.pazarlama,oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,utm:UTM,sid:SID,web};
+  const ortak={ad:S.ad.trim(),tel:S.tel,izin:S.izin,pazarlama:S.pazarlama,oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID,web};
   let r;try{r=y?await api(Object.assign({islem:'fkGorusme',kisisel:true,projeId:projeId(),proje:projeId()?'':siteAd()},ortak)):await api(Object.assign({islem:'fkBasvuru',bolge:'fikirtepe',projeId:projeId()},ortak))}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
   S.yuk=false;
   if(!r.ok){S.hata=r.hata||'Kaydedilemedi.';S.alanHata=r.alanlar||{};return ciz()}
