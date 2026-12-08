@@ -30,6 +30,7 @@ a{color:var(--yazi)}
 .kim b{display:block;font-size:15px}.kim span{display:block;font-size:12.5px;color:#c3cedd}.kim em{display:block;font-style:normal;font-size:12.5px;color:var(--altin2);font-weight:600}
 .deger{margin:-52px 14px 0;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(10,29,54,.12);padding:18px 16px;display:flex;flex-direction:column;gap:12px;position:relative}
 .ucfiyat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.ucfiyat div{background:#f4f6f9;border-radius:12px;padding:10px 8px;display:flex;flex-direction:column;gap:3px;min-width:0}.ucfiyat div.ana{background:#0f2a4d;color:#fff}.ucfiyat span{font-size:11.5px;color:var(--gri)}.ucfiyat .ana span{color:#c9d4e3}.ucfiyat b{font:800 15px Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ucfiyat em{font-style:normal;font-size:11px;line-height:1.3;opacity:.8}.gunrozet{display:block;font-size:11px;font-weight:700;color:#c0262d}
+.ilan .yer{font-size:12.5px;font-weight:600;color:var(--yazi)}
 .deger .ust{font-size:12.5px;color:var(--gri)}
 .deger .ara{font:800 27px Archivo,sans-serif;letter-spacing:-.02em}
 .ref{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--gri2)}.ref b{font-size:17px;color:var(--yazi);white-space:nowrap}
@@ -146,7 +147,7 @@ function ciz(){const m=D.mulk,s=(D.tahmin&&D.tahmin.satis)||{yeterli:false,n:0},
    <span class="kk" style="margin:0 4px">Yayından kalkan bir ilanın satıldığı bilinmez; satılmış sayılmaz.</span></section>`;
   // rakip daireler
   const sira=E.slice().sort((a,b)=>(b.aktif-a.aktif)||(a.fiyat-b.fiyat)),gor=tumu?sira:sira.slice(0,3);
-  h+=`<section><h2>Rakip daireler</h2><div class="liste">${gor.map(e=>`<div class="ilan"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>${e.m2} m²${e.kat?' · '+esc(/^\d/.test(e.kat)?e.kat.replace(/\s*Kat$/i,'. kat').replace('..','.'):e.kat):''}</b><span>${e.tlm2.toLocaleString('tr-TR')} TL/m²</span></div>
+  h+=`<section><h2>Rakip daireler</h2><div class="liste">${gor.map(e=>`<div class="ilan"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>${e.m2} m²${e.kat?' · '+esc(/^\d/.test(e.kat)?e.kat.replace(/\s*Kat$/i,'. kat').replace('..','.'):e.kat):''}</b><span class="yer">${esc([e.site||'Site belirtilmemiş',e.etap&&!/etap/i.test(e.site||'')?e.etap+'. Etap':''].filter(Boolean).join(' · '))}</span><span>${e.tlm2.toLocaleString('tr-TR')} TL/m²</span></div>
     <div class="sag"><b>${tam(e.fiyat)}</b>${e.gun!=null?`<span class="damga" style="color:${e.aktif?'#c8102e':'#7a808a'}">${e.aktif?e.gun+' GÜNDÜR YAYINDA':e.gun+' GÜN YAYINDA KALDI'}</span>`:''}</div></div>`).join('')}</div>
    ${sira.length>3?`<button class="tum" data-a="tum">${tumu?'Daha az göster':'Tüm emsalleri göster ('+sira.length+')'}</button>`:''}</section>`;
   if(k&&k.yeterli)h+=`<section><h2>Kira ve brüt getiri</h2><div class="k"><div class="satir"><span>Tahmini aylık kira</span><b>${k.alt.toLocaleString('tr-TR')} – ${k.ust.toLocaleString('tr-TR')} TL</b></div>${GA?`<div class="satir"><span>Brüt kira getirisi</span><b>%${String(GA.alt).replace('.',',')} – %${String(GA.ust).replace('.',',')}</b></div>`:''}<span class="kk">Brüt getiridir; vergi, aidat, bakım ve boş kalma süresi dahil değildir. Yeterli kiralık veri yoksa bu bölüm gösterilmez.</span></div></section>`;
