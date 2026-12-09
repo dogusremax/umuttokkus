@@ -318,7 +318,12 @@ dialog{background:#eef1f9;color:#2a3454;border-radius:24px;box-shadow:10px 10px 
 .halka .hap{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .halka .hap>span{background:#eef1f9;color:#2a3454;border-radius:18px;box-shadow:5px 5px 12px #c6cde0,-5px -5px 12px #fff;padding:10px 16px;font:600 13px Archivo,sans-serif}
 .sev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:340px){.sev{grid-template-columns:1fr}}
-.m2 label,.kat label{justify-content:center;gap:6px;height:56px;padding:0 10px}.m2>input,.m2 input,.kat input{flex:none;min-width:0;padding:0;text-align:right;font:600 24px Archivo,sans-serif;color:#2a3454}.m2 input{width:104px}.kat input{width:64px}.m2 input::placeholder,.kat input::placeholder{font:600 19px Archivo,sans-serif;color:#9aa3bd}.m2>span,.m2 label>span,.kat label>span{flex:none;font:600 16px Archivo,sans-serif;color:#6b7491}.kat button{height:56px}.tk-onay{margin-top:6px;height:48px;font-size:15px}.altbar.kose{background:none;box-shadow:none;backdrop-filter:none;left:auto;right:0;padding:0 18px calc(18px + env(safe-area-inset-bottom));pointer-events:none}.altbar.kose .ic2{max-width:none;align-items:flex-end}
+.m2 label,.kat label{justify-content:center;gap:6px;height:56px;padding:0 10px}.m2>input,.m2 input,.kat input{flex:none;min-width:0;padding:0;text-align:right;font:600 24px Archivo,sans-serif;color:#2a3454}.m2 input{width:104px}.kat input{width:64px}.m2 input::placeholder,.kat input::placeholder{font:600 19px Archivo,sans-serif;color:#9aa3bd}.m2>span,.m2 label>span,.kat label>span{flex:none;font:600 16px Archivo,sans-serif;color:#6b7491}.kat button{height:56px}.tk-onay{margin-top:6px;height:48px;font-size:15px}.sitekartlar{display:flex;flex-direction:column;gap:10px}
+.sitekart{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px;min-height:64px;border:0;border-radius:20px;background:#eef1f9;box-shadow:5px 5px 12px #c6cde0,-5px -5px 12px #fff;color:#2a3454;text-align:left;font-family:Archivo,sans-serif}
+.sitekart span{display:flex;flex-direction:column;gap:2px;min-width:0}.sitekart b{font:600 16px/1.2 Archivo,sans-serif}.sitekart small{font:500 12.5px Figtree,sans-serif;color:#6b7491}
+.sitekart i{font:600 24px/1 Archivo,sans-serif;font-style:normal;color:#ff6a45;flex:none;display:flex}.sitekart i svg{width:22px;height:22px}
+.sitekart.sec{box-shadow:inset 4px 4px 9px #c6cde0,inset -4px -4px 9px #fff,0 0 0 2px rgba(255,90,53,.45)}
+.sitekart.diger{background:transparent;box-shadow:inset 4px 4px 9px #c6cde0,inset -4px -4px 9px #fff}body.yaz .altbar{display:none}.ara input[type=search]{-webkit-appearance:none;appearance:none}.ara input[type=search]::-webkit-search-cancel-button{display:none}.altbar.kose{background:none;box-shadow:none;backdrop-filter:none;left:auto;right:0;padding:0 18px calc(18px + env(safe-area-inset-bottom));pointer-events:none}.altbar.kose .ic2{max-width:none;align-items:flex-end}
 .wa-fab{pointer-events:auto;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;background:radial-gradient(circle at 32% 24%,#6df09a 0%,#25c45f 48%,#128a3c 100%);box-shadow:0 12px 22px rgba(18,138,60,.42),0 3px 6px rgba(18,138,60,.35),inset 0 3px 5px rgba(255,255,255,.6),inset 0 -6px 9px rgba(0,70,25,.4)}
 .wa-fab svg{filter:drop-shadow(0 2px 2px rgba(0,70,25,.45))}.wa-fab:active{transform:translateY(2px);box-shadow:0 6px 12px rgba(18,138,60,.4),inset 0 3px 5px rgba(255,255,255,.5),inset 0 -4px 7px rgba(0,70,25,.4)}.tes-link{display:block;text-align:center;margin:16px 0 4px;padding:14px;border-radius:18px;background:#eef1f9;box-shadow:5px 5px 12px #c6cde0,-5px -5px 12px #fff;color:#ff5a35;font:700 15px Archivo,sans-serif;text-decoration:none;letter-spacing:.01em}
 .takvim{display:flex;flex-direction:column;gap:8px}
@@ -431,12 +436,16 @@ const halka=()=>{const A=VERI?VERI.kes.filter(r=>r.d&&!r.dv):[],n=A.length,gs=A.
    ${VERI&&VERI.tarih?`<div class="alt-not">Veri: ${esc(tarih(VERI.tarih))} · son 3 ayın verisi</div>`:''}</div>`};
 // ekranlar
 const EK={
- site(){const L=SITELER(),f=L.filter(x=>!S.ara||tr(x.ad).includes(tr(S.ara)));
+ site(){const L=SITELER(),f=L.filter(x=>!S.ara||tr(x.ad).includes(tr(S.ara))),ana=L.filter(x=>!x.yok).slice(0,3),sc=x=>S.site&&S.site.ad===x.ad;
+  const kart=x=>`<button class="sitekart ${sc(x)?'sec':''}" data-a="site" data-i="${L.indexOf(x)}"><span><b>${esc(x.ad)}</b>${x.alt?`<small>${x.alt}</small>`:''}</span><i>${sc(x)?IK.tik():'›'}</i></button>`;
   return halka()+`<div class="kart"><div class="etiket">1 / 3 · SİTE</div><h2 style="font-size:19px;margin-top:-4px">Daireniz hangi sitede?</h2>
-   <label class="ara ${S.menu?'odak':''}">${IK.ara}<input id="ara" value="${esc(S.ara)}" placeholder="Site adı yazın ya da seçin" aria-label="Site ara" autocomplete="off"></label>
-   ${S.menu?`<div class="liste" role="listbox">${f.map((x,i)=>`<button role="option" data-a="site" data-i="${L.indexOf(x)}" class="${S.site&&S.site.ad===x.ad?'sec':''}"><span><b class="${x.ek||i<3?'one':''}">${esc(x.ad)}</b>${x.alt?`<small>${x.alt}</small>`:''}</span>${S.site&&S.site.ad===x.ad?IK.tik():''}</button>`).join('')}
-     ${S.ara&&!f.length?`<button data-a="yok"><span><b>"${esc(S.ara)}"</b> bulunamadı · Sitem listede yok</span></button>`:''}</div>`:''}
-   ${S.site&&!S.menu?`<div class="secili">${esc(siteAd())}${IK.tik()}</div>`:''}
+   ${S.menu?`<label class="ara odak">${IK.ara}<input id="ara" name="site-arama" type="search" value="${esc(S.ara)}" placeholder="Site adını yazın" aria-label="Site ara" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"></label>
+   <div class="liste" role="listbox">${f.map((x,i)=>`<button role="option" data-a="site" data-i="${L.indexOf(x)}" class="${sc(x)?'sec':''}"><span><b class="${x.ek||i<3?'one':''}">${esc(x.ad)}</b>${x.alt?`<small>${x.alt}</small>`:''}</span>${sc(x)?IK.tik():''}</button>`).join('')}
+     ${S.ara&&!f.length?`<button data-a="yok"><span><b>"${esc(S.ara)}"</b> bulunamadı · Sitem listede yok</span></button>`:''}</div>
+   <button class="gec" data-a="menukapat">‹ Seçeneklere dön</button>`
+   :`<div class="sitekartlar">${ana.map(kart).join('')}
+   ${S.site&&!ana.some(sc)?`<div class="secili">${esc(siteAd())}${IK.tik()}</div>`:''}
+   <button class="sitekart diger" data-a="menuac"><span><b>Başka bir site</b><small>Listeden ara ya da seç</small></span><i>›</i></button></div>`}
    ${!PROJE.length?'<div class="yukleniyor"><span class="donen"></span>Site listesi yükleniyor…</div>':''}</div>
    <div class="guven"><b>${IK.telYok}Bugünkü gerçek ilanlarla karşılaştırırsınız</b><span>Ücretsiz · Üyelik yok · Satış zorunluluğu yok</span></div>`},
  etap(){const E=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap);
@@ -478,9 +487,9 @@ const EK={
    <span class="kucuk" style="display:block;margin:12px 4px 0">Aynı sitedeki, aynı oda sayısındaki ve ödeme koşulu ilan metninden anlaşılan ilanların toplam maliyetidir; kalan borçlu ilanlarda toplam, ilan fiyatı ile kalan borcun toplamıdır. "Satışta" süresi ilanın bugüne kadar yayında kaldığı süredir, satıldığı anlamına gelmez. İlan fiyatıdır; satış fiyatı, ekspertiz değeri ya da satış süresi vaadi değildir. Metrekare, cephe, kat ve tadilat farkları dahil değildir.</span>`},
  sonucB(){const s=S.sonuc&&S.sonuc.satis;
   return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">YENİ FİKİRTEPE · RAKİP ANALİZİ</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
-   <h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">Bu oda tipinde bugün güvenilir bir karşılaştırma çıkaramıyorum.</h2>
-   <p class="metin">${!ekMi()||S.site.yok?'Bu site için doğrulanmış ilan havuzumuz henüz hazır değil.':!/^[1-4]\+1$/.test(S.oda)?'Bu oda tipi için yeterli doğrulanmış karşılaştırma yok.':'Bu oda tipinde ödeme koşulu net olan güncel ilan sayısı güvenilir bir karşılaştırma için yeterli değil.'}</p>
-   <p class="metin">Rakam uydurmak yerine ilanları tek tek inceleyip size ücretsiz profesyonel değerleme hazırlarım. Bilgilerinizi bırakın, hazır olunca size ulaşayım.</p>
+   <h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">${!ekMi()||S.site.yok?'Bu site için canlı rakip analizi henüz hazır değil.':'Bu oda tipinde bugün güvenilir bir karşılaştırma çıkaramıyorum.'}</h2>
+   <p class="metin">${!ekMi()||S.site.yok?'Rakip analizi şu an yalnızca Emlak Konut Yeni Fikirtepe için çalışıyor.':!/^[1-4]\+1$/.test(S.oda)?'Bu oda tipi için yeterli doğrulanmış karşılaştırma yok.':'Bu oda tipinde ödeme koşulu net olan güncel ilan sayısı güvenilir bir karşılaştırma için yeterli değil.'}</p>
+   <p class="metin">Rakam tahmin etmek yerine dairenizi ve çevredeki ilanları tek tek inceleyip size ücretsiz profesyonel değerleme hazırlarım. Bilgilerinizi bırakın, size ulaşayım.</p>
    <span class="imza">UMUT TOKKUŞ · RE/MAX DOĞUŞ BROKER</span></div>`},
  kayit(){const y=yetersizYol(),h=S.alanHata;
   return `<div class="kart"><div class="etiket">İLETİŞİM</div><span class="kucuk" style="margin-top:-6px">${esc(ozet())}</span>
@@ -532,6 +541,7 @@ function sayac(){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
   requestAnimationFrame(f)}
 function ciz(){$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='m2'?EK.yuk():pre()+EK[S.ekran]();$('alt').classList.toggle('kose',S.ekran==='talep');$('alt').innerHTML=`<div class="ic2">${alt()}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan();if(S.ekran==='sonucA'&&!S._an){S._an=true;sayac()}if(S.ekran==='site'&&VERI&&!S._ah){S._ah=true;sayac()}}
+addEventListener('focusin',e=>{if(e.target&&e.target.id==='ara')document.body.classList.add('yaz')});addEventListener('focusout',e=>{if(e.target&&e.target.id==='ara')setTimeout(()=>{if(document.activeElement&&document.activeElement.id!=='ara')document.body.classList.remove('yaz')},400)});
 function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=true;const p=a.selectionStart;ciz();const b=$('ara');b.focus();b.setSelectionRange(p,p)};a.onfocus=()=>{if(!S.menu){S.menu=true;ciz();const b=$('ara');b.focus()}}}
   const m=$('m2');if(m)m.oninput=()=>{S.m2=m.value.replace(/\D/g,'').slice(0,3);m.value=S.m2;if(S.m2Hata&&+S.m2>=20){S.m2Hata=false;ciz();$('m2').focus()}};
   const fy=$('fiyat');if(fy)fy.oninput=()=>{S.fiyat=fy.value.replace(/[^\d.,]/g,'').slice(0,11);fy.value=S.fiyat;if(S.fiyatHata&&FIYAT()>=0){S.fiyatHata=false;ciz();$('fiyat').focus()}};
@@ -539,10 +549,16 @@ function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=tru
   const k=$('kat');if(k)k.oninput=()=>{S.kat=k.value.replace(/\D/g,'').slice(0,2);k.value=S.kat;if(S.kat&&S.giris){S.giris=false;ciz();$('kat').focus()}};
   ['ad','tel'].forEach(n=>{const e=$(n);if(e)e.oninput=()=>{S[n]=e.value;const b=document.querySelector('[data-a=ileri]');if(b)b.setAttribute('aria-disabled',pasif())}});
   ['izin','pazarlama'].forEach(n=>{const e=$(n);if(e)e.onchange=()=>{S[n]=e.checked}})}
+function sec(t){S.site=SITELER()[+t.dataset.i];S.menu=false;S.ara='';S.etap='';S.sonuc=null;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.body.classList.remove('yaz');ciz()}
+// telefonda klavye açıkken listeye dokunuş: klavye kapanınca yer değişir ve tık kaybolur; seçimi dokunuş bitince yap
+let _tx=null;addEventListener('touchstart',e=>{const c=e.touches[0];_tx=c?[c.clientX,c.clientY]:null},{passive:true});
+addEventListener('touchend',e=>{const t=e.target.closest&&e.target.closest('button[data-a=site]');if(!t||!_tx)return;const c=e.changedTouches[0];if(!c||Math.abs(c.clientX-_tx[0])>8||Math.abs(c.clientY-_tx[1])>8)return;_tx=null;if(e.cancelable)e.preventDefault();sec(t)},{passive:false});
 document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
   if(a==='geri')return geri();
   if(a==='aydinlatma'){ev.preventDefault();$('aydMetin').innerHTML=AYD(HUKUK);$('aydinlatma').showModal();return}
-  if(a==='site'){S.site=SITELER()[+t.dataset.i];S.menu=false;S.ara='';S.etap='';S.sonuc=null;ciz();return}
+  if(a==='menuac'){S.menu=true;S.ara='';ciz();return}
+  if(a==='menukapat'){S.menu=false;S.ara='';ciz();return}
+  if(a==='site'){if(ev.__dok)return;sec(t);return}
   if(a==='yok'){S.site={ad:'Sitem listede yok',yok:true};S.menu=false;ciz();return}
   if(a==='etap'){S.etap=v;ciz();return}
   if(a==='oda'){S.oda=v;git('m2');return}
