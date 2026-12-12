@@ -48,9 +48,13 @@ h1{font-size:clamp(40px,5.3vw,70px);margin:0 0 26px}
 .pt .tag span{display:block;color:var(--mu);font-weight:500;letter-spacing:.14em}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr}.pt{max-width:420px}.pt .tag{left:12px}}
 /* ticker */
-.tick{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;padding:14px 0;background:var(--bg2)}
-.tick div{display:inline-block;animation:k 60s linear infinite;font:400 15px "Archivo Black";letter-spacing:.04em;color:#4a4a52}
-.tick span{margin:0 18px}.tick span.c{color:var(--co)}
+.tick{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);overflow:hidden;white-space:nowrap;padding:18px 0 16px;background:var(--bg2)}
+.tick div{display:inline-block;animation:k 70s linear infinite}
+.tick span{display:inline-block;vertical-align:top;margin:0 26px;text-align:left;min-width:64px}
+.tick b{display:block;font:400 22px "Archivo Black";letter-spacing:.02em;color:#4a4a52;line-height:1.1}
+.tick i{display:block;font:700 11px "DM Sans";font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--co);margin-top:6px}
+.tick span.c b{color:var(--tx)}
+.tick span:not(.c){padding-bottom:20px}
 @keyframes k{to{transform:translateX(-50%)}}
 /* creds */
 .creds{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ln)}
@@ -124,7 +128,7 @@ textarea{resize:vertical;min-height:74px}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(28px,3.6vw,46px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(26px,3vw,38px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
 @media(max-width:760px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ln);margin-left:6px;margin-top:50px}.tl div{padding:0 0 30px 26px}.tl div::before{left:-8px;top:8px}}
 .soc{display:flex;gap:12px;flex-wrap:wrap}.soc a{border:1px solid #3A3A42;border-radius:22px;padding:10px 20px;font:700 14px DM Sans}.soc a:hover{border-color:var(--co);color:var(--co)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
@@ -211,8 +215,10 @@ footer details{max-width:640px}footer summary{cursor:pointer}
  <div class="tl rv">
   <div><b class="ab">2002</b><span>Sektöre giriş</span></div>
   <div><b class="ab">2006</b><span>İlk ofisim</span></div>
+  <div><b class="ab">2008</b><span>Dünya 3.lüğü</span></div>
   <div><b class="ab">2021</b><span>RE/MAX ile ortaklık</span></div>
-  <div class="now"><b class="ab co">Bugün</b><span>RE/MAX Doğuş Broker / Owner</span></div>
+  <div><b class="ab">2024</b><span>RE/MAX Hall of Fame</span></div>
+  <div class="now"><b class="ab co">2026</b><span>RE/MAX Avrupa Bronze Kategori Ödülü</span></div>
  </div>
 </div></section>
 
@@ -264,8 +270,8 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 <script>
 const API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
 const $=s=>document.querySelector(s);
-// etap numaralari seridi
-(function(){let h='';for(let k=0;k<2;k++)for(let i=2;i<=19;i++){const n=String(i).padStart(2,'0');h+=`<span class="${i%5===0?'c':''}">${n}</span>`}$('#tk').innerHTML=h+h})();
+// yillar seridi
+(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2008:'Dünya 3.lüğü',2021:'RE/MAX ortaklık',2024:'Hall of Fame',2026:'Bronze ödülü'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
 // konu secimi
 document.querySelectorAll('[data-konu]').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector('select[name=konu]');[...s.options].forEach(o=>{if(o.text===a.dataset.konu)s.value=o.text})}));
 // gorunum animasyonu
