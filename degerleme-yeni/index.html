@@ -252,6 +252,7 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 @media (prefers-reduced-motion:reduce){.dmg{animation:none}}
 .dip{margin:2px 0 0;font:500 12px/1.4 Manrope,sans-serif;color:#8A857C}
 .ilsol .ile{font:800 11px Manrope,sans-serif;letter-spacing:.12em;color:#FF4F2E}
+.pln{display:flex;flex-direction:column;gap:1px;font:800 10px Manrope,sans-serif;letter-spacing:.1em;color:#F1EDE6;background:#2A2A30;border-radius:8px;padding:5px 8px;align-self:flex-start}.pln i{font-style:normal;font-weight:600;letter-spacing:0;color:#B9B4AA;font-size:11px}
 </style>
 </head>
 <body>
@@ -431,7 +432,7 @@ EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').f
   return `<div class="il"><h2 class="ilh">${u?'Fiyatınız piyasada nerede?':'Alternatif ilanlar'}</h2>${ozet}
   <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="ill">${L.map(e=>`<div class="ilc${e.sen?' sen':''}"><div class="ilsol"><span class="ile">${e.sen?'SİZİN DAİRENİZ':(e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?')+(e.ayniEtap?' · SİZİN ETAP':'')}</span>
-   <b class="ilf">${tlf(e.fiyat)}</b><span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>
+   <b class="ilf">${tlf(e.fiyat)}</b>${e.plan?`<span class="pln">ÖDEME PLANLI · TOPLAM TUTAR<i>İlandaki görünen fiyat ${tlf(e.gorunen)}</i></span>`:''}<span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>
    ${(!e.sen&&e.gun!=null)?`<div class="dmg"><b>${e.gun}</b><span>${e.gun===0?'BUGÜN':'GÜNDÜR'}<br>YAYINDA</span></div>`:''}</div>`).join('')}</div>
   <p class="dip">Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.</p></div>`};
 // alt çubuk
