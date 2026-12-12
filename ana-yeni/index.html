@@ -141,6 +141,22 @@ footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
 .tl{display:grid;grid-template-columns:repeat(6,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(26px,3vw,38px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
 @media(max-width:760px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ln);margin-left:6px;margin-top:50px}.tl div{padding:0 0 30px 26px}.tl div::before{left:-8px;top:8px}}
+.sy{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.sy div{background:var(--bg);padding:34px 26px 32px}
+.sy i{display:block;font-size:15px;font-style:normal;color:var(--co);margin-bottom:46px}
+.sy h3{font:400 21px/1.1 "Archivo Black";margin:0 0 14px;letter-spacing:-.01em}
+.sy p{margin:0;color:#b9b4ab;font-size:15.5px}
+@media(max-width:960px){.sy{grid-template-columns:1fr 1fr}}@media(max-width:560px){.sy{grid-template-columns:1fr}.sy i{margin-bottom:22px}}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tc{position:relative;aspect-ratio:3/4;border:1px solid var(--ln);border-radius:4px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1c1c22,#101014 70%);transition:border-color .25s}
+.tc:hover{border-color:var(--co)}
+.tc img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .5s}
+.tc:hover img{transform:scale(1.03)}
+.tc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(13,13,16,.92))}
+.tn{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px 18px}
+.tn b{display:block;font:400 19px/1.1 "Archivo Black";letter-spacing:-.01em}
+.tn span{display:block;margin-top:5px;font:700 11px "DM Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--co)}
+@media(max-width:700px){.tm{grid-template-columns:1fr 1fr;gap:12px}.tn{padding:12px 12px}.tn b{font-size:15px}.tn span{font-size:9.5px;letter-spacing:.1em}}
 .soc{display:flex;gap:12px;flex-wrap:wrap}.soc a{border:1px solid #3A3A42;border-radius:22px;padding:10px 20px;font:700 14px DM Sans}.soc a:hover{border-color:var(--co);color:var(--co)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tick div{animation:none}}
@@ -150,7 +166,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 <div class="onz">ÖNİZLEME · Bu sayfa henüz yayında değil</div>
 <nav><div class="in">
  <a href="#top" class="wm ab">UMUT TOKKUŞ<b>.</b></a>
- <ul><li><a href="#bolgeler">Bölgeler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#yaklasim">Yaklaşım</a></li><li><a href="#siteler">Sitelerim</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+ <ul><li><a href="#bolgeler">Bölgeler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#sistemler">Sistemler</a></li><li><a href="#ekip">Ekip</a></li><li><a href="#iletisim">İletişim</a></li></ul>
  <a class="btn f" href="#iletisim">Görüşme talep edin</a>
 </div></nav>
 
@@ -232,8 +248,33 @@ footer details{max-width:640px}footer summary{cursor:pointer}
  </div>
 </div></section>
 
+<section id="sistemler"><div class="in">
+ <div class="sh rv"><span class="no">04</span><h2 class="ab">Ofisimde kurduğum sistemler</h2><p>Ofisin çalışma düzenini hazır programlara bırakmadım. Kullandığımız dijital araçları kendimiz geliştiriyoruz; müşteri de danışman da aynı şeffaflıkla çalışıyor.</p></div>
+ <div class="sy rv">
+  <div><i class="ab">01</i><h3>Danışman portalı</h3><p>Ofisin tüm uygulamaları tek girişte: ilanlar, müşteriler, nöbet düzeni ve raporlar.</p></div>
+  <div><i class="ab">02</i><h3>Nöbet ve müşteri takibi</h3><p>Gelen talepler kayda geçer, nöbetçi danışmana yönlenir ve süreç baştan sona izlenir.</p></div>
+  <div><i class="ab">03</i><h3>Performans takibi</h3><p>Danışmanların faaliyetleri ve hedefleri ölçülür; kim ne yapıyor, ofis olarak nerede durduğumuz bellidir.</p></div>
+  <div><i class="ab">04</i><h3>Canlı piyasa taraması</h3><p>Yeni Fikirtepe ilanları günde üç kez taranır. Fiyatlar ve ilanların kaç gündür satışta olduğu güncel tutulur.</p></div>
+ </div>
+</div></section>
+
+<section id="ekip"><div class="in">
+ <div class="sh rv"><span class="no">05</span><h2 class="ab">Ekibimle tanışın</h2><p>RE/MAX Doğuş'ta 11 kişilik bir ekibiz. Her danışmanımız aynı standartta, aynı sistemle çalışır.</p></div>
+ <div class="tm rv">
+  <div class="tc"><img src="/assets/ekip/aysegul_alpay.webp" alt="Ayşegül Alpay" loading="lazy"><div class="tn"><b>Ayşegül Alpay</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/aysun.webp" alt="Aysun Yılmaz" loading="lazy"><div class="tn"><b>Aysun Yılmaz</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/evsen.webp" alt="Evşen Özazman" loading="lazy"><div class="tn"><b>Evşen Özazman</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/gamze.webp" alt="Gamze Yetkin" loading="lazy"><div class="tn"><b>Gamze Yetkin</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/gizem.webp" alt="Gizem Gök" loading="lazy"><div class="tn"><b>Gizem Gök</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/irem.webp" alt="İrem Aleyna Tetik" loading="lazy"><div class="tn"><b>İrem Aleyna Tetik</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/ismet.webp" alt="İsmet Aydın" loading="lazy"><div class="tn"><b>İsmet Aydın</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/orhan.webp" alt="Orhan Özazman" loading="lazy"><div class="tn"><b>Orhan Özazman</b><span>Gayrimenkul Danışmanı</span></div></div>
+  <div class="tc"><img src="/assets/ekip/ozlem_varol.webp" alt="Özlem Varol" loading="lazy"><div class="tn"><b>Özlem Varol</b><span>Gayrimenkul Danışmanı</span></div></div>
+ </div>
+</div></section>
+
 <section id="siteler"><div class="in">
- <div class="sh rv"><span class="no">04</span><h2 class="ab">Bölge siteleri</h2><p>Her bölge için ayrı hazırladığım siteler: projeler, satılık ve kiralık daireler, ücretsiz değerleme.</p></div>
+ <div class="sh rv"><span class="no">06</span><h2 class="ab">Bölge siteleri</h2><p>Her bölge için ayrı hazırladığım siteler: projeler, satılık ve kiralık daireler, ücretsiz değerleme.</p></div>
  <div class="rows rv">
   <a href="https://yenifikirtepeburada.com" target="_blank" rel="noopener"><span class="k">01</span><span class="t">Yeni Fikirtepe Burada</span><span class="d">Fikirtepe dönüşüm bölgesi: projeler, satılık ve kiralık daireler.</span><span class="ar">↗</span></a>
   <a href="https://akasyaburada.com" target="_blank" rel="noopener"><span class="k">02</span><span class="t">Akasya Burada</span><span class="d">Akasya: kat planları, satılık ve kiralık daireler.</span><span class="ar">↗</span></a>
@@ -242,7 +283,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 </div></section>
 
 <section id="ofis"><div class="in">
- <div class="sh rv"><span class="no">05</span><h2 class="ab">RE/MAX Doğuş</h2></div>
+ <div class="sh rv"><span class="no">07</span><h2 class="ab">RE/MAX Doğuş</h2></div>
  <div class="of rv">
   <div><img src="/assets/dogus-logo.png" alt="Doğuş"><h3>Fikirtepe'deki ofisimiz</h3><p>Nuhoğlu Yenitepe Sitesi 2. Etap, Fikirtepe / Kadıköy. Randevuyla görüşebilir ya da telefonla ulaşabilirsiniz.</p><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=RE%2FMAX%20Do%C4%9Fu%C5%9F%20Fikirtepe" target="_blank" rel="noopener">Yol tarifi</a></div>
   <div><h3>Ekibimize katılın</h3><p>RE/MAX Doğuş'ta kariyer yapmak isteyen girişimci danışmanlar için başvurularınızı bekliyoruz.</p><a class="btn" href="#iletisim" data-konu="Kariyer">Kariyer için başvurun →</a></div>
@@ -250,7 +291,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 </div></section>
 
 <section id="iletisim"><div class="in">
- <div class="sh rv"><span class="no">06</span><h2 class="ab">Görüşelim</h2></div>
+ <div class="sh rv"><span class="no">08</span><h2 class="ab">Görüşelim</h2></div>
  <div class="ct rv">
   <div>
    <a class="big" href="tel:+905330387485">0533 038 74 85</a><p class="l">Telefon</p>
