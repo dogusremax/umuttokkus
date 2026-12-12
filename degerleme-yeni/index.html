@@ -237,6 +237,21 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .ozt{border:1.5px solid #FF4F2E;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#15151A}
 .ozt b{font:900 24px Archivo,sans-serif;letter-spacing:-.5px}.ozt p{margin:0;font:500 14px/1.45 Manrope,sans-serif;color:#C9C4BA}
 .ilc.sen{border-color:#FF4F2E;background:#1E1512}
+.ilh{margin:0;font:800 24px/1.1 'Bricolage Grotesque',Archivo,sans-serif;letter-spacing:-.02em}
+.il{display:flex;flex-direction:column;gap:12px}
+.ozt{padding:12px 14px;gap:10px}.ozt .oz1{font:900 20px Archivo,sans-serif;letter-spacing:-.3px}
+.ozs{display:flex;gap:0}.ozs div{flex:1;display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:1.5px solid #2A2A30}.ozs div:first-child{padding-left:0;border-left:0}
+.ozs b{font:900 22px Archivo,sans-serif}.ozs span{font:600 11.5px Manrope,sans-serif;color:#8A857C}
+.ilc{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.ilsol{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ilf{font-size:24px!important}
+.dmg{flex:none;min-width:74px;text-align:center;background:#FF4F2E;color:#0D0D10;border-radius:12px;padding:8px 8px 7px;transform:rotate(-3deg);box-shadow:0 0 0 0 rgba(255,79,46,.55);animation:dmgp 2.6s ease-in-out infinite}
+.dmg b{display:block;font:900 30px/1 Archivo,sans-serif;letter-spacing:-1px}
+.dmg span{display:block;margin-top:3px;font:800 9px/1.15 Manrope,sans-serif;letter-spacing:.1em}
+@keyframes dmgp{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,79,46,.5)}50%{opacity:.62;box-shadow:0 0 14px 3px rgba(255,79,46,.35)}}
+@media (prefers-reduced-motion:reduce){.dmg{animation:none}}
+.dip{margin:2px 0 0;font:500 12px/1.4 Manrope,sans-serif;color:#8A857C}
+.ilsol .ile{font:800 11px Manrope,sans-serif;letter-spacing:.12em;color:#FF4F2E}
 </style>
 </head>
 <body>
@@ -338,7 +353,7 @@ const EK={
     <h3>Peki, daireniz rakiplerine göre nerede?</h3>
     ${[['Rakip daireleriniz','Benzer daireler hangi fiyatlardan satışta?'],['Fiyat konumunuz','Mülkünüz piyasada nerede?'],['Piyasa hareketleri','İlanlar ne kadar süredir alıcı bekliyor?']].concat(k&&k.yeterli?[['Kira potansiyeliniz','Yeterli kiralık veri olduğu için dahil']]:[]).map(v=>`<div class="madde">${IK.tik('#d9b66a')}<div><b>${v[0]}</b><span>${v[1]}</span></div></div>`).join('')}</div>`},
  sonucB(){const s=S.sonuc&&S.sonuc.satis;
-  return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">${(S.ilanlar&&S.ilanlar.length)?'İLANLARDA EMSALLER':'İLAN PİYASASI'}</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
+  return `<div class="kart"><div class="baslik" style="gap:2px;${(S.ilanlar&&S.ilanlar.length)?'display:none':''}"><span class="ust-not">İLAN PİYASASI</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
    ${(S.ilanlar&&S.ilanlar.length)?EK.ilanList():''}
    ${(S.ilanlar&&S.ilanlar.length)?'':'<h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">Size tahmini bir rakam vermek istemiyorum.</h2>'}
    ${(S.ilanlar&&S.ilanlar.length)?'':`<p class="metin">${S.site&&S.site.yok?'Siteniz henüz veri tabanımızda tanımlı değil.':S.etap==='bilinmiyor'?'Etap bilinmeden güvenilir bir karşılaştırma yapılamaz.':'Sitenizdeki güncel emsal sayısı güvenilir bir değerleme yapmak için yeterli değil.'}</p>`}
@@ -400,6 +415,25 @@ EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').f
   <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['buyuk','Büyüklük'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="ill">${L.map(e=>`<div class="ilc${e.sen?' sen':''}"><div class="ilu"><span class="ile">${e.sen?'SİZİN DAİRENİZ':(e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?')+(e.ayniEtap?' · SİZİN ETAP':'')}</span><span class="ild">${e.sen?'':'Yayında'+(e.gun!=null?' · '+e.gun+' gündür':'')}</span></div>
    <b class="ilf">${tlf(e.fiyat)}</b><span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>`).join('')}</div></div>`};
+EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').format(Math.round(v))+' TL';
+  const A=S.ilanlar.filter(e=>e.aktif!==false),m2=+S.m2||0,fy=+S.fiyat||0,u=(fy&&m2)?fy/m2:0;
+  const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)/2)]:null};
+  const mt=med(A.map(e=>e.tlm2)),mg=med(A.map(e=>e.gun));
+  const st=(b,k)=>`<div><b>${b}</b><span>${k}</span></div>`;
+  let ozet;
+  if(u){const ucuz=A.filter(e=>e.tlm2>u).length,pah=A.filter(e=>e.tlm2<u).length,yuzde=A.length?Math.round(pah/A.length*100):0;
+    ozet=`<div class="ozt"><b class="oz1">${yuzde<=25?'Uygun fiyat bandında':yuzde<=75?'Piyasa aralığında':'Üst fiyat bandında'}</b><div class="ozs">${st(ucuz,'daha pahalı')}${st(pah,'daha ucuz')}${st(mg!=null?mg:'—','ort. gün')}</div></div>`}
+  else ozet=`<div class="ozt"><b class="oz1">${A.length} yayında ilan</b><div class="ozs">${st(mt?new Intl.NumberFormat('tr-TR').format(Math.round(mt/1000))+' bin':'—','ort. m² fiyatı')}${st(mg!=null?mg:'—','ort. gün yayında')}</div></div>`;
+  const items=A.map(e=>Object.assign({},e));
+  if(u)items.push({sen:true,fiyat:fy,tlm2:u,m2:m2,etap:S.etap==='bilinmiyor'?'':S.etap,ayniEtap:true,kat:S.kat||''});
+  const K={etap:(a,b)=>(b.sen?1:0)-(a.sen?1:0)||(b.ayniEtap-a.ayniEtap)||(+a.etap-+b.etap)||(a.fiyat-b.fiyat),fiyat:(a,b)=>a.fiyat-b.fiyat,m2:(a,b)=>a.tlm2-b.tlm2,gun:(a,b)=>(b.gun||0)-(a.gun||0)};
+  const L=items.sort(K[sr]);
+  return `<div class="il"><h2 class="ilh">${u?'Fiyatınız piyasada nerede?':'Alternatif ilanlar'}</h2>${ozet}
+  <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="ill">${L.map(e=>`<div class="ilc${e.sen?' sen':''}"><div class="ilsol"><span class="ile">${e.sen?'SİZİN DAİRENİZ':(e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?')+(e.ayniEtap?' · SİZİN ETAP':'')}</span>
+   <b class="ilf">${tlf(e.fiyat)}</b><span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>
+   ${(!e.sen&&e.gun!=null)?`<div class="dmg"><b>${e.gun}</b><span>${e.gun===0?'BUGÜN':'GÜNDÜR'}<br>YAYINDA</span></div>`:''}</div>`).join('')}</div>
+  <p class="dip">Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.</p></div>`};
 // alt çubuk
 function alt(){const E=S.ekran;
   if(E==='acilis')return `<button class="dugme" data-a="basla">Etabımı seçeceğim →</button><span class="altnot">Sonucu görmek için telefon gerekmez</span>`;
