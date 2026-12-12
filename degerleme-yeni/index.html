@@ -181,8 +181,8 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .ac .mq.k span{-webkit-text-stroke-color:#F1EDE6}
 .ac .mq span.cx{color:#FF4F2E}
 .ac .m0 div{animation:mq0 30s linear infinite}.ac .m1 div{animation:mq1 34s linear infinite}
-@keyframes mq0{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes mq1{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes mq0{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@keyframes mq1{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
 .ac .g1{position:absolute;left:0;right:0;top:0;height:100px;background:linear-gradient(#0D0D10 55%,transparent)}
 .ac .g2{position:absolute;left:0;right:0;bottom:0;height:68%;background:linear-gradient(transparent,#0D0D10 40%)}
 .ac .br{position:absolute;left:24px;right:24px;top:22px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -227,6 +227,9 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .ilu{display:flex;justify-content:space-between;gap:8px;font:800 11px Manrope,sans-serif;letter-spacing:.12em}
 .ile{color:#FF4F2E}.ild{color:#8A857C;letter-spacing:.04em;font-weight:700}
 .ilf{font:900 28px Archivo,sans-serif;letter-spacing:-1px}.ila{font:600 13px Manrope,sans-serif;color:#B9B4AA}
+.ac .rows,.ac .yaz,.ac .br{opacity:0;transition:opacity .45s ease}
+.fok .ac .rows,.fok .ac .yaz,.fok .ac .br{opacity:1}
+.ac .mq div{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 </style>
 </head>
 <body>
@@ -440,9 +443,12 @@ const AYD=h=>{h=h||{veriSorumlusu:'UMT GROUP Gayrimenkul Yatırım Danışmanlı
  <p><b>Aktarım ve hizmet sağlayıcılar:</b> Kayıtlar Google (Google Workspace / Apps Script) üzerinde tutulur; site GitHub Pages’te yayınlanır; WhatsApp mesajları Meta altyapısıyla iletilir. Kişisel değerlendirmede yapay zekâ hizmetine yalnız daire bilgileri gönderilir, adınız ve telefonunuz gönderilmez. Bu hizmet sağlayıcıların bir kısmı yurt dışındadır.</p>
  <p><b>Haklarınız:</b> KVKK m.11 kapsamındaki haklarınızı ${esc(h.iletisim||'0216 315 15 15')} üzerinden kullanabilir, izinlerinizi istediğiniz zaman geri alabilirsiniz.</p>
  <p style="font-size:12px;color:#5d636e">Metin sürümü ${esc(h.surum||'')}${h.inceleme?' · '+esc(h.inceleme):''}</p>`};
-api({islem:'fkProjeler',bolge:'fikirtepe'}).then(j=>{PROJE=j.projeler||[];HUKUK=j.hukuk||null;ciz()}).catch(()=>{S.hata='Bağlantı kurulamadı.';ciz()});
+api({islem:'fkProjeler',bolge:'fikirtepe'}).then(j=>{PROJE=j.projeler||[];HUKUK=j.hukuk||null;if(S.ekran!=='acilis')ciz()}).catch(()=>{S.hata='Bağlantı kurulamadı.';ciz()});
 addEventListener('resize',()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));
 ciz();
+(function(){const ok=()=>document.documentElement.classList.add('fok');
+ const yuk=['900 40px Archivo','800 40px "Bricolage Grotesque"','500 16px Manrope'].map(f=>document.fonts?document.fonts.load(f):Promise.resolve());
+ Promise.race([Promise.all(yuk),new Promise(z=>setTimeout(z,1500))]).then(ok,ok);setTimeout(ok,2000)})();
 })();
 </script>
 </body>
