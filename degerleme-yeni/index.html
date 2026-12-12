@@ -219,6 +219,9 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .tamam{background:#FF4F2E!important}.tamam svg{stroke:#0D0D10!important;color:#0D0D10!important}
 .onizl{display:block;text-align:center;padding:12px;border:1.5px dashed #6A4A3E;border-radius:14px;color:#FF8A68;font:700 13px Manrope,sans-serif;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.hz *{animation:none!important}.hz .hs{opacity:1}}
+.ac .mq span.cs{color:#F1EDE6;-webkit-text-stroke:0}
+.marka img,.hz>img{align-self:flex-start;width:auto!important;max-width:none}
+.marka img{height:22px!important;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -275,7 +278,7 @@ const geri=()=>history.back();
 function ust(){return S.ekran==='acilis'?'':ust0()}
 function ust0(){const E=S.ekran,soru=['site','etap','oda','m2'].includes(E),geriVar=!!ONCE[E];
   const say=E==='oda'?2:1;
-  return `<div class="sat">${geriVar?`<button class="geri" data-a="geri" aria-label="Önceki adım">${IK.geri}</button>`:''}<div class="marka"><b>UMUT TOKKUŞ</b><small>${soru?'FİKİRTEPE · ÖN DEĞERLENDİRME':'FİKİRTEPE · DEĞERLEME'}</small></div><a class="tel" href="tel:${TEL}" aria-label="Umut Tokkuş'u ara: ${TELY}">${IK.tel}</a></div>
+  return `<div class="sat">${geriVar?`<button class="geri" data-a="geri" aria-label="Önceki adım">${IK.geri}</button>`:''}<div class="marka"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:26px;width:auto;display:block"><small>${soru?'FİKİRTEPE · ÖN DEĞERLENDİRME':'FİKİRTEPE · DEĞERLEME'}</small></div><a class="tel" href="tel:${TEL}" aria-label="Umut Tokkuş'u ara: ${TELY}">${IK.tel}</a></div>
   ${E==='site'?'<h1>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</h1><p class="alt">3 kısa soru · Ücretsiz ön değerlendirme</p>':''}
   ${soru?`<div class="ilerleme" style="padding-top:2px"><span class="on"></span><span class="${say>=2?'on':''}"></span><em>${say}/2</em></div>`:''}`}
 // ekranlar
@@ -288,9 +291,9 @@ const EK={
    ${S.site&&!S.menu?`<div class="secili">${esc(siteAd())}${IK.tik()}</div>`:''}
    ${!PROJE.length?'<div class="yukleniyor"><span class="donen"></span>Site listesi yükleniyor…</div>':''}</div>
    <div class="guven"><b>${IK.telYok}Sonucu görmek için telefon gerekmez</b><span>Gerçek ilan verisi · Ücretsiz · Satış zorunluluğu yok</span></div>`},
- acilis(){const rows=[0,1,2,3,4].map(r=>{let it='';for(let n=2;n<=19;n++){it+=`<span class="${n===5&&r===1?'cx':''}">${String(n).padStart(2,'0')}</span>`}return `<div class="mq m${r%2} ${r%2?'k':''}"><div>${it}${it}</div></div>`}).join('');
+ acilis(){const rows=[0,1,2,3,4].map(r=>{let it='';for(let n=2;n<=19;n++){it+=`<span class="${((n*3+r*5)%7===0||(n===5&&r===1))?'cx':((n*2+r*3)%11===0?'cs':'')}">${String(n).padStart(2,'0')}</span>`}return `<div class="mq m${r%2} ${r%2?'k':''}"><div>${it}${it}</div></div>`}).join('');
   return `<section class="ac"><div class="rows" aria-hidden="true">${rows}</div><div class="g1"></div><div class="g2"></div>
-   <div class="br"><b>UMUT TOKKUŞ</b><small>EMLAK KONUT YENİ FİKİRTEPE</small></div>
+   <div class="br"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:28px;width:auto;display:block"><small>EMLAK KONUT YENİ FİKİRTEPE</small></div>
    <div class="yaz"><h1>Dairenizin gerçek değerini biliyor musunuz<i>?</i></h1><p>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</p></div></section>`},
  etap(){const E=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap);
   return `<div class="kart"><div class="baslik"><span class="eyb">EMLAK KONUT YENİ FİKİRTEPE</span><h2>Daireniz hangi etapta?</h2></div>
@@ -357,7 +360,7 @@ EK.hesap=()=>{const D=[1.3,2.1,1.7,2.6,1.5,2.3,1.9,2.8];let R='';
   for(let i=0;i<8;i++){let d='';for(let k=0;k<20;k++)d+=`<div>${k%10}</div>`;R+=`<div class="rl"><div class="rs r${i%2}" style="animation-duration:${D[i]}s">${d}</div></div>`+(i===1||i===4?'<div class="rn">.</div>':'')}
   const ST=[['Emlak Konut emsalleri tarandı',0,.9],['Fiyat geçmişi ve ödeme biçimi ayıklandı',.9,1.9],['Kapanan satışlarla karşılaştırılıyor',1.9,2.9],['Güven düzeyi belirleniyor',2.9,99]];
   const ck='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0D0D10" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-  return `<section class="hz"><b class="hb">UMUT TOKKUŞ</b><div class="dh"><i></i>DEĞER HESAPLANIYOR</div><div class="chx">${esc(S.etap==='bilinmiyor'?'Etap bilinmiyor':String(S.etap).padStart(2,'0')+'. Etap')} · ${esc(S.oda)} · ${esc(S.m2)} m²</div>
+  return `<section class="hz"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:34px;width:auto;display:block"><div class="dh"><i></i>DEĞER HESAPLANIYOR</div><div class="chx">${esc(S.etap==='bilinmiyor'?'Etap bilinmiyor':String(S.etap).padStart(2,'0')+'. Etap')} · ${esc(S.oda)} · ${esc(S.m2)} m²</div>
    <div class="rw"><span class="tl">₺</span>${R}</div>
    <div class="hl">${ST.map(x=>`<div class="hs" style="--s:${x[1]}s;--e:${x[2]}s"><span class="ik"><span class="sp"></span><span class="ck">${ck}</span></span>${x[0]}</div>`).join('')}</div></section>`};
 // alt çubuk
