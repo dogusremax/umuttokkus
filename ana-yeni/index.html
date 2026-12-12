@@ -58,12 +58,12 @@ h1{font-size:clamp(40px,5.3vw,70px);margin:0 0 26px}
 .tick span:not(.c){padding-bottom:20px}
 @keyframes k{to{transform:translateX(-50%)}}
 /* creds */
-.creds{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--ln)}
+.creds{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}
 .creds div{padding:34px 24px;border-right:1px solid var(--ln)}
 .creds div:last-child{border-right:0}
 .creds .n{font-size:clamp(34px,4.4vw,56px);display:block;margin-bottom:10px}
 .creds small b{color:var(--tx);font-weight:700}.creds small{display:block;color:var(--mu);font-size:13.5px;line-height:1.45}
-@media(max-width:760px){.creds{grid-template-columns:1fr}.creds div{border-right:0;border-bottom:1px solid var(--ln)}}
+@media(max-width:860px){.creds{grid-template-columns:1fr 1fr}.creds div{border-bottom:1px solid var(--ln)}.creds div:nth-child(2n){border-right:0}}
 /* sections */
 section{padding:110px 0 0}
 .sh{display:flex;align-items:baseline;gap:22px;margin-bottom:46px;flex-wrap:wrap}
@@ -168,6 +168,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 
 <div class="in"><div class="creds">
  <div><span class="n ab">24</span><small>yıllık gayrimenkul tecrübesi</small></div>
+ <div><span class="n ab">2009</span><small><b>Türkiye 3.lüğü</b></small></div>
  <div><span class="n ab co">2024</span><small><b>RE/MAX Hall of Fame</b><br>Uluslararası Yaşam Boyu Kariyer Ödülü</small></div>
  <div><span class="n ab">2026</span><small><b>RE/MAX Europe</b><br>Bronze Award</small></div>
 </div></div>
