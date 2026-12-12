@@ -114,15 +114,25 @@ section{padding:110px 0 0}
 .ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
 .ct .big{font:400 clamp(26px,3.4vw,40px)/1.1 "Archivo Black";display:block;margin:0 0 6px;letter-spacing:-.01em}
 .ct .l{margin:0 0 30px;color:var(--mu);font-size:14px}
-form{display:grid;gap:14px}
-label{display:block;font:700 12px DM Sans;letter-spacing:.14em;color:var(--mu);margin-bottom:6px;text-transform:uppercase}
-input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid #3A3A42;color:var(--tx);font:400 17px DM Sans;padding:10px 0 12px;border-radius:0;outline:0}
-input:focus,select:focus,textarea:focus{border-color:var(--co)}
-select option{background:#131318}
-textarea{resize:vertical;min-height:74px}
-.ck{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;margin:0!important;display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#b9b4ab;line-height:1.5}
-.ck input{width:18px;height:18px;margin-top:2px;accent-color:#FF4F2E;flex:none}
-.bad input,.bad select{border-color:#ff7a62}
+form{display:grid;gap:16px}
+.fl{font:700 12px DM Sans;letter-spacing:.16em;color:var(--mu);text-transform:uppercase}
+.kc{display:flex;flex-wrap:wrap;gap:8px}
+.kc button{font:500 14.5px "DM Sans";color:#cfcac1;background:transparent;border:1px solid #3A3A42;border-radius:22px;padding:9px 16px;cursor:pointer;transition:.15s}
+.kc button:hover{border-color:#6b6760}
+.kc button.on{background:var(--co);border-color:var(--co);color:#0D0D10;font-weight:700}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input:not([type=checkbox]):not([type=hidden]),textarea{width:100%;background:#131318;border:1px solid #2A2A31;border-radius:6px;color:var(--tx);font:400 16.5px "DM Sans";padding:17px 16px;outline:0;-webkit-appearance:none;appearance:none;transition:border-color .15s}
+input::placeholder,textarea::placeholder{color:#6b6760}
+input:focus:not([type=checkbox]),textarea:focus{border-color:var(--co)}
+textarea{resize:vertical;min-height:110px}
+.ck{position:relative;display:flex;gap:14px;align-items:flex-start;font-size:13.5px;color:#b9b4ab;line-height:1.5;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:0;height:0}
+.ck i{flex:none;width:22px;height:22px;border:1.5px solid #4a4a52;border-radius:5px;background:#131318;margin-top:1px;position:relative;transition:.15s}
+.ck input:checked+i{background:var(--co);border-color:var(--co)}
+.ck input:checked+i::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #0D0D10;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck input:focus-visible+i{outline:2px solid var(--co);outline-offset:2px}
+.bad input:not([type=checkbox]){border-color:#ff7a62}.bad i{border-color:#ff7a62}
+@media(max-width:560px){.fr{grid-template-columns:1fr}}
 .msg{font-size:15px;min-height:22px;color:var(--co)}
 @media(max-width:860px){.ct{grid-template-columns:1fr;gap:40px}}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
@@ -250,13 +260,19 @@ footer details{max-width:640px}footer summary{cursor:pointer}
    <div class="soc"><a href="https://www.instagram.com/umuttokkus/" target="_blank" rel="noopener">Instagram · @umuttokkus ↗</a></div>
   </div>
   <form id="f" novalidate>
-   <div data-k="konu"><label>Konu</label><select name="konu"><option>Değerleme</option><option>Satış</option><option>Kiralama</option><option>Yatırım</option><option>Akasya / Acıbadem</option><option>Kuzey Kıbrıs</option><option>Dubai</option><option>Yunanistan Golden Visa</option><option>Kariyer</option><option>Görüşme</option></select></div>
-   <div data-k="ad"><label>Ad soyad</label><input name="ad" autocomplete="name"></div>
-   <div data-k="tel"><label>Telefon</label><input name="tel" type="tel" autocomplete="tel"></div>
-   <div data-k="mesaj"><label>Mesajınız (isteğe bağlı)</label><textarea name="mesaj"></textarea></div>
-   <label class="ck" data-k="kvkk"><input type="checkbox" name="kvkk"><span>Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesine ilişkin aydınlatma metnini okudum.</span></label>
-   <label class="ck" data-k="izin"><input type="checkbox" name="izin"><span>Talebimle ilgili telefon / WhatsApp ile aranmak istiyorum.</span></label>
-   <button class="btn f" type="submit" style="justify-self:start;margin-top:6px">Talebi gönder →</button>
+   <div class="fl">Ne hakkında görüşelim?</div>
+   <div class="kc" id="kc" role="radiogroup">
+    <button type="button" class="on" data-v="Değerleme">Değerleme</button><button type="button" data-v="Satış">Satış</button><button type="button" data-v="Kiralama">Kiralama</button><button type="button" data-v="Yatırım">Yatırım</button><button type="button" data-v="Akasya / Acıbadem">Akasya / Acıbadem</button><button type="button" data-v="Kuzey Kıbrıs">Kuzey Kıbrıs</button><button type="button" data-v="Dubai">Dubai</button><button type="button" data-v="Yunanistan Golden Visa">Yunanistan Golden Visa</button><button type="button" data-v="Kariyer">Kariyer</button>
+   </div>
+   <input type="hidden" name="konu" value="Değerleme">
+   <div class="fr">
+    <div data-k="ad"><input name="ad" placeholder="Ad soyad" autocomplete="name"></div>
+    <div data-k="tel"><input name="tel" type="tel" placeholder="Telefon" autocomplete="tel"></div>
+   </div>
+   <textarea name="mesaj" placeholder="Mesajınız (isteğe bağlı)"></textarea>
+   <label class="ck" data-k="kvkk"><input type="checkbox" name="kvkk"><i></i><span>Kişisel verilerimin talebime dönüş yapılması amacıyla işlenmesine ilişkin aydınlatma metnini okudum.</span></label>
+   <label class="ck" data-k="izin"><input type="checkbox" name="izin"><i></i><span>Talebimle ilgili telefon / WhatsApp ile aranmak istiyorum.</span></label>
+   <button class="btn f" type="submit" style="justify-self:start;height:54px;padding:0 34px;font-size:16px">Talebi gönder →</button>
    <div class="msg" id="m" role="status"></div>
   </form>
  </div>
@@ -274,7 +290,9 @@ const $=s=>document.querySelector(s);
 // yillar seridi
 (function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2024:'Hall of Fame',2026:'Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
 // konu secimi
-document.querySelectorAll('[data-konu]').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector('select[name=konu]');[...s.options].forEach(o=>{if(o.text===a.dataset.konu)s.value=o.text})}));
+const setK=v=>{document.querySelectorAll('#kc button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelector('input[name=konu]').value=v};
+document.querySelectorAll('#kc button').forEach(b=>b.addEventListener('click',()=>setK(b.dataset.v)));
+document.querySelectorAll('[data-konu]').forEach(a=>a.addEventListener('click',()=>{const t=a.dataset.konu;const b=[...document.querySelectorAll('#kc button')].find(x=>x.dataset.v===t);if(b)setK(t)}));
 // gorunum animasyonu
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
