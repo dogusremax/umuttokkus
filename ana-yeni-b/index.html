@@ -339,7 +339,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 const API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
 const $=s=>document.querySelector(s);
 // yillar seridi
-(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2022:'Platinum Award',2024:'Hall of Fame',2026:'Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
+(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2022:'Platinum Award',2024:'Hall of Fame',2026:'Europe Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
 // konu secimi
 const setK=v=>{document.querySelectorAll('#kc button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelector('input[name=konu]').value=v};
 document.querySelectorAll('#kc button').forEach(b=>b.addEventListener('click',()=>setK(b.dataset.v)));
