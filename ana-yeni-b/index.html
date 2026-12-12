@@ -67,12 +67,12 @@ h1{font-size:clamp(40px,5.3vw,70px);margin:0 0 26px}
 .tick span:not(.c){padding-bottom:20px}
 @keyframes k{to{transform:translateX(-50%)}}
 /* creds */
-.creds{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}
+.creds{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--ln)}
 .creds div{padding:34px 24px;border-right:1px solid var(--ln)}
 .creds div:last-child{border-right:0}
-.creds .n{font-size:clamp(34px,4.4vw,56px);display:block;margin-bottom:10px}
+.creds .n{font-size:clamp(30px,3.6vw,50px);display:block;margin-bottom:10px}
 .creds small b{color:var(--tx);font-weight:700}.creds small{display:block;color:var(--mu);font-size:13.5px;line-height:1.45}
-@media(max-width:860px){.creds{grid-template-columns:1fr 1fr}.creds div{border-bottom:1px solid var(--ln)}.creds div:nth-child(2n){border-right:0}}
+@media(max-width:860px){.creds{grid-template-columns:1fr 1fr}.creds div:last-child{grid-column:1/-1;border-right:0}.creds div{border-bottom:1px solid var(--ln)}.creds div:nth-child(2n){border-right:0}}
 /* sections */
 section{padding:110px 0 0}
 .sh{display:flex;align-items:baseline;gap:22px;margin-bottom:46px;flex-wrap:wrap}
@@ -152,7 +152,7 @@ textarea{resize:vertical;min-height:110px}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
-.tl{display:grid;grid-template-columns:repeat(6,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(26px,3vw,38px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(26px,3vw,38px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
 @media(max-width:760px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ln);margin-left:6px;margin-top:50px}.tl div{padding:0 0 30px 26px}.tl div::before{left:-8px;top:8px}}
 .sy{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln)}
 .sy div{background:var(--bg);padding:34px 26px 32px}
@@ -204,6 +204,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 <div class="in"><div class="creds">
  <div><span class="n ab">24</span><small>yıllık gayrimenkul tecrübesi</small></div>
  <div><span class="n ab">2009</span><small><b>Türkiye 3.lüğü</b></small></div>
+ <div><span class="n ab">2022</span><small><b>Platinum Award</b></small></div>
  <div><span class="n ab co">2024</span><small><b>RE/MAX Hall of Fame</b><br>Uluslararası Yaşam Boyu Kariyer Ödülü</small></div>
  <div><span class="n ab">2026</span><small><b>RE/MAX Europe</b><br>Bronze Award</small></div>
 </div></div>
@@ -262,6 +263,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
   <div><b class="ab">2006</b><span>İlk ofisim</span></div>
   <div><b class="ab">2009</b><span>Türkiye 3.lüğü</span></div>
   <div><b class="ab">2021</b><span>RE/MAX ile ortaklık</span></div>
+  <div><b class="ab">2022</b><span>Platinum Award</span></div>
   <div><b class="ab">2024</b><span>RE/MAX Hall of Fame</span></div>
   <div class="now"><b class="ab co">2026</b><span>RE/MAX Europe Bronze Award</span></div>
  </div>
@@ -337,7 +339,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 const API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
 const $=s=>document.querySelector(s);
 // yillar seridi
-(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2024:'Hall of Fame',2026:'Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
+(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2022:'Platinum Award',2024:'Hall of Fame',2026:'Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
 // konu secimi
 const setK=v=>{document.querySelectorAll('#kc button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelector('input[name=konu]').value=v};
 document.querySelectorAll('#kc button').forEach(b=>b.addEventListener('click',()=>setK(b.dataset.v)));
