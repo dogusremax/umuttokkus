@@ -347,7 +347,7 @@ const EK={
   return `<section class="ac"><div class="rows" aria-hidden="true">${rows}</div><div class="g1"></div><div class="g2"></div>
    <div class="br"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:28px;width:auto;display:block"><small>EMLAK KONUT YENİ FİKİRTEPE</small></div>
    <div class="yaz"><h1>Dairenizin gerçek değerini biliyor musunuz<i>?</i></h1><p>Önce piyasada nerede durduğunuza bakın. Değerini birlikte konuşalım.</p></div></section>`},
- etap(){const E=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap);
+ etap(){const E0=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap),E=E0.length?E0:Array.from({length:18},(_,i)=>({etap:i+2}));
   return `<div class="kart"><div class="baslik"><span class="eyb">EMLAK KONUT YENİ FİKİRTEPE</span><h2>Daireniz hangi etapta?</h2></div>
    <div class="etaplar">${E.map(p=>`<button class="cip ${String(S.etap)===String(p.etap)?'sec':''}" data-a="etap" data-v="${esc(p.etap)}" aria-label="${esc(p.etap)}. Etap">${String(p.etap).padStart(2,"0")}</button>`).join('')}</div>
    <button class="genis ${S.etap==='bilinmiyor'?'sec':''}" data-a="etap" data-v="bilinmiyor">Etabımı bilmiyorum</button>
@@ -519,7 +519,7 @@ async function ileri(){const E=S.ekran;
   if(E==='etap')return git('oda');
   if(E==='oda'){if(!S.oda)return;if(!S.fikir||(S.fikir==='var'&&!(+S.fiyat>=500000))){S.fiyatHata=true;return ciz()}S.m2Yok=true;S.m2=({'1+1':'60','2+1':'95','3+1':'130','4+1':'170','5+1':'210','5+1 üzeri':'260'})[S.oda]||'130';
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
-    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
+    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();for(let w=0;w<40&&!PROJE.length;w++)await new Promise(z=>setTimeout(z,150));let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
     await new Promise(z=>setTimeout(z,Math.max(0,3600-(Date.now()-t0))));S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
     S.ilanlar=r.ilanlar||[];S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;if(S.ilanlar&&S.ilanlar.length&&S.sonuc.satis)S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
   if(E==='sonucA'||E==='sonucB')return git('kayit');
