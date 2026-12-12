@@ -112,7 +112,11 @@ section{padding:110px 0 0}
 .of img{height:44px;margin-bottom:26px;display:block}
 @media(max-width:760px){.of{grid-template-columns:1fr}}
 /* iletisim */
-.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:stretch}
+.ct>div:first-child{display:flex;flex-direction:column;border-top:1px solid var(--ln);margin-top:8px}
+.ct .cb{flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 0;border-bottom:1px solid var(--ln)}
+.ct .cb:last-child{border-bottom:0;flex:0 0 auto;padding-bottom:0;justify-content:flex-end}
+.ct .cb .l{margin-bottom:0}
 .ct .big{font:400 clamp(26px,3.4vw,40px)/1.1 "Archivo Black";display:block;margin:0 0 6px;letter-spacing:-.01em}
 .ct .l{margin:0 0 30px;color:var(--mu);font-size:14px}
 form{display:grid;gap:16px}
@@ -135,7 +139,7 @@ textarea{resize:vertical;min-height:110px}
 .bad input:not([type=checkbox]){border-color:#ff7a62}.bad i{border-color:#ff7a62}
 @media(max-width:560px){.fr{grid-template-columns:1fr}}
 .msg{font-size:15px;min-height:22px;color:var(--co)}
-@media(max-width:860px){.ct{grid-template-columns:1fr;gap:40px}}
+@media(max-width:860px){.ct{grid-template-columns:1fr;gap:40px}.ct>div:first-child{margin-top:0}.ct .cb{padding:20px 0}}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
@@ -295,10 +299,10 @@ footer details{max-width:640px}footer summary{cursor:pointer}
  <div class="sh rv"><span class="no">08</span><h2 class="ab">Görüşelim</h2></div>
  <div class="ct rv">
   <div>
-   <a class="big" href="tel:+905330387485">0533 038 74 85</a><p class="l">Telefon</p>
-   <a class="big" href="https://wa.me/902163151515" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px"><img src="/assets/img/whatsapp.png" alt="WhatsApp" width="38" height="38" style="border-radius:50%">0216 315 15 15</a><p class="l">WhatsApp · ofis hattı</p>
-   <p style="color:#b9b4ab;margin:0 0 26px">Nuhoğlu Yenitepe Sitesi 2. Etap<br>Fikirtepe / Kadıköy · İstanbul</p>
-   <div class="soc"><a href="https://www.instagram.com/umuttokkus/" target="_blank" rel="noopener">Instagram · @umuttokkus ↗</a></div>
+   <div class="cb"><a class="big" href="tel:+905330387485">0533 038 74 85</a><p class="l">Telefon</p></div>
+   <div class="cb"><a class="big" href="https://wa.me/902163151515" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px"><img src="/assets/img/whatsapp.png" alt="WhatsApp" width="38" height="38" style="border-radius:50%">0216 315 15 15</a><p class="l">WhatsApp · ofis hattı</p></div>
+   <div class="cb"><p style="color:#b9b4ab;margin:0">Nuhoğlu Yenitepe Sitesi 2. Etap<br>Fikirtepe / Kadıköy · İstanbul</p></div>
+   <div class="cb"><div class="soc"><a href="https://www.instagram.com/umuttokkus/" target="_blank" rel="noopener">Instagram · @umuttokkus ↗</a></div></div>
   </div>
   <form id="f" novalidate>
    <div class="fl">Ne hakkında görüşelim?</div>
