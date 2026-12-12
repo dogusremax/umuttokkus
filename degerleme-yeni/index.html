@@ -268,6 +268,12 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .stl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#1E1A17;font:600 14px/1.3 Manrope,sans-serif;color:#E4DFD6}
 .stl svg{flex:none}.stk p{margin:2px 0 0;font:500 13px/1.45 Manrope,sans-serif;color:#B9B4AA}
 .tumb{height:50px;border-radius:12px;border:1.5px solid #3A3A42;background:transparent;color:#F1EDE6;font:700 14px Manrope,sans-serif}
+.tumb{height:54px;border-radius:14px;border:0;background:#FF4F2E;color:#0D0D10;font:900 15px Archivo,sans-serif;letter-spacing:.01em;box-shadow:0 8px 24px -8px rgba(255,79,46,.6)}.tumb span{margin-left:4px}
+.stk{border-style:solid;background:linear-gradient(180deg,#1A120F,#120D0B)}
+.stk h3{font-size:22px}.stk p b{color:#F1EDE6}
+.stb{height:56px;border-radius:14px;border:0;background:#F1EDE6;color:#0D0D10;font:900 15px Archivo,sans-serif;margin-top:4px;animation:stp 2.4s ease-in-out infinite}
+@keyframes stp{0%,100%{box-shadow:0 0 0 0 rgba(241,237,230,.0)}50%{box-shadow:0 0 0 6px rgba(241,237,230,.14)}}
+@media (prefers-reduced-motion:reduce){.stb{animation:none}}
 </style>
 </head>
 <body>
@@ -458,13 +464,17 @@ EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').f
    ${(!e.sen&&e.gun!=null)?`<div class="dmg"><b>${e.gun}</b><span>${e.gun===0?'BUGÜN':'GÜNDÜR'}<br>YAYINDA</span></div>`:''}</div>`;
   const ref=S.m2Yok?(fy||mt||1):0,fark=e=>S.m2Yok?Math.abs(e.fiyat-ref)/ref:Math.abs(e.m2-m2)/(m2||1),yak=A.slice().sort((x,y)=>(fark(x)-(x.ayniEtap?.08:0))-(fark(y)-(y.ayniEtap?.08:0))).slice(0,3);
   const lock='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF4F2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  const strat=`<div class="stk"><span class="ile">UMUT TOKKUŞ · SATIŞ YORUMU</span><h3>Bu üç ilanın sizi nasıl etkilediğini konuşalım</h3>
-   ${['Fiyatınızı hangi eşikte konumlandırmalısınız?','Rakiplerden hangisi alıcıyı sizden çekiyor?','Sizin dairenizin gerçekçi satış süresi ne?'].map(x=>`<div class="stl">${lock}<span>${x}</span></div>`).join('')}
-   <p>Yanıtlar için sizi 10 dakikalığına arayacağım. Ücretsiz, satış zorunluluğu yok.</p></div>`;
+  const pcx=(u&&mt)?(u/mt-1)*100:null,enUzun=yak.slice().sort((x,y)=>(y.gun||0)-(x.gun||0))[0],uzunG=enUzun&&enUzun.gun>=14?enUzun.gun:0;
+  const bas=pcx==null?'Bu ilanlar arasında nerede durmanız gerektiğini söyleyeyim.':pcx>8?'Bu fiyatla dairenizin bekleyenler arasında kalma riski var.':pcx<-8?'Bu fiyatla dairenizi değerinin altında satma riskiniz var.':'Fiyatınız piyasada. Ama satılan ile bekleyen arasındaki fark başka yerde.';
+  const mad=[uzunG?`Rakiplerinizden biri ${uzunG} gündür satılamıyor. Sebebini konuşalım.`:'Rakiplerinizden hangisi alıcıyı sizden çekiyor?',pcx==null?'Fiyatınızı hangi eşikte konumlandırmalısınız?':pcx>8?'Fiyatı ne kadar indirirseniz alıcı gelir?':pcx<-8?'Fiyatı ne kadar yükseltebilirsiniz?':'Fiyatınızı sabit tutarak satmanın yolu ne?','Dairenizin gerçekçi satış süresi ne, neye bağlı?'];
+  const strat=`<div class="stk"><span class="ile">UMUT TOKKUŞ · SATIŞ YORUMU</span><h3>${bas}</h3>
+   ${mad.map(x=>`<div class="stl">${lock}<span>${x}</span></div>`).join('')}
+   <p>Cevaplar kilitli. 24 yıllık deneyimimle <b>10 dakikada</b> anlatırım; ücretsiz, satış zorunluluğu yok.</p>
+   <button class="stb" data-a="ileri">Cevapları öğrenmek için beni arayın</button></div>`;
   return `<div class="il"><h2 class="ilh">${u?'Fiyatınız piyasada nerede?':'Alternatif ilanlar'}</h2>${ozet}
   <div class="bol"><b>Asıl rakipleriniz</b><span>Dairenize en yakın ${yak.length} ilan</span></div>
   <div class="ill">${yak.map(kart).join('')}</div>${strat}
-  ${S.tum?`<div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="ill">${L.map(kart).join('')}</div>`:(A.length>3?`<button class="tumb" data-a="tum">Tüm ${A.length} ilanı göster</button>`:'')}
+  ${S.tum?`<div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="ill">${L.map(kart).join('')}</div>`:(A.length>3?`<button class="tumb" data-a="tum">Tüm ${A.length} ilanı göster <span>↓</span></button>`:'')}
   <p class="dip">Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.</p></div>`};
 // alt çubuk
 function alt(){const E=S.ekran;
