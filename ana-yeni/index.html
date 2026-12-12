@@ -124,6 +124,7 @@ textarea{resize:vertical;min-height:74px}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
+.soc{display:flex;gap:12px;flex-wrap:wrap}.soc a{border:1px solid #3A3A42;border-radius:22px;padding:10px 20px;font:700 14px DM Sans}.soc a:hover{border-color:var(--co);color:var(--co)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tick div{animation:none}}
 </style>
@@ -132,7 +133,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 <div class="onz">ÖNİZLEME · Bu sayfa henüz yayında değil</div>
 <nav><div class="in">
  <a href="#top" class="wm ab">UMUT TOKKUŞ<b>.</b></a>
- <ul><li><a href="#bolgeler">Bölgeler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#yaklasim">Yaklaşım</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+ <ul><li><a href="#bolgeler">Bölgeler</a></li><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#yaklasim">Yaklaşım</a></li><li><a href="#siteler">Sitelerim</a></li><li><a href="#hakkimda">Hakkımda</a></li><li><a href="#iletisim">İletişim</a></li></ul>
  <a class="btn f" href="#iletisim">Görüşme talep edin</a>
 </div></nav>
 
@@ -207,8 +208,17 @@ footer details{max-width:640px}footer summary{cursor:pointer}
  </div>
 </div></section>
 
+<section id="siteler"><div class="in">
+ <div class="sh rv"><span class="no">04</span><h2 class="ab">Bölge siteleri</h2><p>Her bölge için ayrı hazırladığım siteler: projeler, satılık ve kiralık daireler, ücretsiz değerleme.</p></div>
+ <div class="rows rv">
+  <a href="https://yenifikirtepeburada.com" target="_blank" rel="noopener"><span class="k">01</span><span class="t">Yeni Fikirtepe Burada</span><span class="d">Fikirtepe dönüşüm bölgesi: projeler, satılık ve kiralık daireler.</span><span class="ar">↗</span></a>
+  <a href="https://akasyaburada.com" target="_blank" rel="noopener"><span class="k">02</span><span class="t">Akasya Burada</span><span class="d">Akasya: kat planları, satılık ve kiralık daireler.</span><span class="ar">↗</span></a>
+  <a href="https://kibrisburda.com" target="_blank" rel="noopener"><span class="k">03</span><span class="t">Kıbrıs Burada</span><span class="d">Kuzey Kıbrıs projeleri ve yatırım seçenekleri.</span><span class="ar">↗</span></a>
+ </div>
+</div></section>
+
 <section id="ofis"><div class="in">
- <div class="sh rv"><span class="no">04</span><h2 class="ab">RE/MAX Doğuş</h2></div>
+ <div class="sh rv"><span class="no">05</span><h2 class="ab">RE/MAX Doğuş</h2></div>
  <div class="of rv">
   <div><img src="/assets/dogus-logo.png" alt="Doğuş"><h3>Fikirtepe'deki ofisimiz</h3><p>Nuhoğlu Yenitepe Sitesi 2. Etap, Fikirtepe / Kadıköy. Randevuyla görüşebilir ya da telefonla ulaşabilirsiniz.</p><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=RE%2FMAX%20Do%C4%9Fu%C5%9F%20Fikirtepe" target="_blank" rel="noopener">Yol tarifi</a></div>
   <div><h3>Ekibimize katılın</h3><p>RE/MAX Doğuş'ta kariyer yapmak isteyen girişimci danışmanlar için başvurularınızı bekliyoruz.</p><a class="btn" href="#iletisim" data-konu="Kariyer">Kariyer için başvurun →</a></div>
@@ -216,12 +226,13 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 </div></section>
 
 <section id="iletisim"><div class="in">
- <div class="sh rv"><span class="no">05</span><h2 class="ab">Görüşelim</h2></div>
+ <div class="sh rv"><span class="no">06</span><h2 class="ab">Görüşelim</h2></div>
  <div class="ct rv">
   <div>
    <a class="big" href="tel:+905330387485">0533 038 74 85</a><p class="l">Telefon</p>
    <a class="big" href="https://wa.me/902163151515" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px"><img src="/assets/img/whatsapp.png" alt="WhatsApp" width="38" height="38" style="border-radius:50%">0216 315 15 15</a><p class="l">WhatsApp · ofis hattı</p>
-   <p style="color:#b9b4ab;margin:0">Nuhoğlu Yenitepe Sitesi 2. Etap<br>Fikirtepe / Kadıköy · İstanbul</p>
+   <p style="color:#b9b4ab;margin:0 0 26px">Nuhoğlu Yenitepe Sitesi 2. Etap<br>Fikirtepe / Kadıköy · İstanbul</p>
+   <div class="soc"><a href="https://www.instagram.com/umuttokkus/" target="_blank" rel="noopener">Instagram · @umuttokkus ↗</a></div>
   </div>
   <form id="f" novalidate>
    <div data-k="konu"><label>Konu</label><select name="konu"><option>Değerleme</option><option>Satış</option><option>Kiralama</option><option>Yatırım</option><option>Akasya / Acıbadem</option><option>Kuzey Kıbrıs</option><option>Dubai</option><option>Yunanistan Golden Visa</option><option>Kariyer</option><option>Görüşme</option></select></div>
@@ -238,6 +249,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 
 <footer><div class="in">
  <div>© Umut Tokkuş · RE/MAX Doğuş · UMT GROUP Gayrimenkul Yatırım Danışmanlık<br>Her RE/MAX ofisi bağımsız olarak sahiplenilir ve işletilir.</div>
+ <div class="soc" style="align-self:flex-start"><a href="https://www.instagram.com/umuttokkus/" target="_blank" rel="noopener">Instagram</a></div>
  <details><summary>Aydınlatma metni (KVKK)</summary><p>Veri sorumlusu UMT GROUP Gayrimenkul Yatırım Danışmanlık (RE/MAX Doğuş), Nuhoğlu Yenitepe Sitesi 2. Etap, Fikirtepe / Kadıköy · 0216 315 15 15. Ad soyad, telefon ve mesajınız; talebinize dönüş yapmak için işlenir (KVKK m.5/2-c). Verileriniz üçüncü kişilere satılmaz. KVKK m.11 kapsamındaki haklarınız için 0216 315 15 15.</p></details>
 </div></footer>
 
