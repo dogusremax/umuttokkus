@@ -376,7 +376,7 @@ EK.hesap=()=>{const D=[1.3,2.1,1.7,2.6,1.5,2.3,1.9,2.8];let R='';
 
 EK.ilanList=()=>{const sr=S.sira||'etap',K={etap:(a,b)=>(b.ayniEtap-a.ayniEtap)||(+a.etap-+b.etap)||(a.fiyat-b.fiyat),fiyat:(a,b)=>a.fiyat-b.fiyat,m2:(a,b)=>a.tlm2-b.tlm2,buyuk:(a,b)=>a.m2-b.m2};const L=S.ilanlar.slice().sort(K[sr]),tlf=v=>new Intl.NumberFormat('tr-TR').format(v)+' TL';
   return `<div class="il"><h2 style="font-size:25px;line-height:1.1;letter-spacing:-.02em">Dairenize benzer ${L.length} ilan bulundu</h2>
-  <p class="metin">Aynı oda tipinde, benzer büyüklükte ve son 90 günde Emlak Konut Yeni Fikirtepe'de yayında olan daireler. Bu bir değerleme değil; ilan fiyatlarıdır.</p>
+  <p class="metin">Emlak Konut Yeni Fikirtepe'de aynı oda tipinde, son 90 günde ilanda olan tüm daireler. Bu bir değerleme değil; ilan fiyatlarıdır.</p>
   <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['buyuk','Büyüklük']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
   <div class="ill">${L.map(e=>`<div class="ilc"><div class="ilu"><span class="ile">${e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?'}${e.ayniEtap?' · SİZİN ETAP':''}</span><span class="ild">${e.aktif?'Yayında'+(e.gun!=null?' · '+e.gun+' gün':''):'Yayından kalktı'}</span></div>
    <b class="ilf">${tlf(e.fiyat)}</b><span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>`).join('')}</div></div>`};
