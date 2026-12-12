@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /ana-yeni/
+Disallow: /ana-yeni-b/
+Disallow: /degerleme-yeni/
+Disallow: /onizleme/
+Disallow: /satis/
+Disallow: /satis-takip/
+Disallow: /tf5530a/
+
+Sitemap: https://umuttokkus.com/sitemap.xml
