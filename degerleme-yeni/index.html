@@ -231,6 +231,12 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .fok .ac .rows,.fok .ac .yaz,.fok .ac .br{opacity:1}
 .ac .mq div{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .srl{display:flex;gap:8px;overflow-x:auto;margin-top:2px}.srl .cip{flex:none;height:38px;padding:0 14px;font-size:13px}
+.alan2{display:flex;align-items:center;gap:6px;height:56px;border-radius:12px;border:1.5px solid #3A3A42;padding:0 14px;background:transparent}
+.alan2 input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:800 22px Archivo,sans-serif}
+.alan2 span{color:#8A857C;font-weight:700}
+.ozt{border:1.5px solid #FF4F2E;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;background:#15151A}
+.ozt b{font:900 24px Archivo,sans-serif;letter-spacing:-.5px}.ozt p{margin:0;font:500 14px/1.45 Manrope,sans-serif;color:#C9C4BA}
+.ilc.sen{border-color:#FF4F2E;background:#1E1512}
 </style>
 </head>
 <body>
@@ -365,6 +371,8 @@ const EK={
 const _m2=EK.m2;
 EK.oda=()=>{let b=_m2();b=b.replace(/<div class="baslik">[\s\S]*?<\/div>\n?/,'');
   const chips=`<div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Oda sayısı</span><div class="odalar">${ODA.map(o=>`<button class="cip ${S.oda===o?'sec':''}" data-a="oda" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+  const fy=`<div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Aklınızdaki satış fiyatı <i>(isteğe bağlı)</i></span><label class="alan2"><input id="fyt" value="${S.fiyat?new Intl.NumberFormat('tr-TR').format(S.fiyat):''}" inputmode="numeric" placeholder="ör. 15.500.000" aria-label="Aklınızdaki satış fiyatı"><span>TL</span></label><span class="kucuk">Yazarsanız fiyatınızın yayındaki ilanlar arasındaki yerini gösteririz. Yazmazsanız alternatifleri görürsünüz.</span></div>`;
+  b=b.replace(/(<div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Kat )/,fy+'$1');
   return b.replace('<div class="kart">','<div class="kart"><div class="baslik"><span class="ust-not">'+esc(S.etap==='bilinmiyor'?'ETAP BİLİNMİYOR':String(S.etap).padStart(2,'0')+'. ETAP')+'</span><h2>Dairenizi tarif edin</h2></div>'+chips)};
 EK.hesap=()=>{const D=[1.3,2.1,1.7,2.6,1.5,2.3,1.9,2.8];let R='';
   for(let i=0;i<8;i++){let d='';for(let k=0;k<20;k++)d+=`<div>${k%10}</div>`;R+=`<div class="rl"><div class="rs r${i%2}" style="animation-duration:${D[i]}s">${d}</div></div>`+(i===1||i===4?'<div class="rn">.</div>':'')}
@@ -374,18 +382,30 @@ EK.hesap=()=>{const D=[1.3,2.1,1.7,2.6,1.5,2.3,1.9,2.8];let R='';
    <div class="rw"><span class="tl">₺</span>${R}</div>
    <div class="hl">${ST.map(x=>`<div class="hs" style="--s:${x[1]}s;--e:${x[2]}s"><span class="ik"><span class="sp"></span><span class="ck">${ck}</span></span>${x[0]}</div>`).join('')}</div></section>`};
 
-EK.ilanList=()=>{const sr=S.sira||'etap',K={etap:(a,b)=>(b.ayniEtap-a.ayniEtap)||(+a.etap-+b.etap)||(a.fiyat-b.fiyat),fiyat:(a,b)=>a.fiyat-b.fiyat,m2:(a,b)=>a.tlm2-b.tlm2,buyuk:(a,b)=>a.m2-b.m2};const L=S.ilanlar.filter(e=>e.aktif!==false).sort(K[sr]),tlf=v=>new Intl.NumberFormat('tr-TR').format(v)+' TL';
-  return `<div class="il"><h2 style="font-size:25px;line-height:1.1;letter-spacing:-.02em">Dairenize benzer ${L.length} ilan bulundu</h2>
-  <p class="metin">Emlak Konut Yeni Fikirtepe'de şu an yayında olan aynı oda tipindeki daireler. Bu bir değerleme değil; ilan fiyatlarıdır.</p>
-  <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['buyuk','Büyüklük']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
-  <div class="ill">${L.map(e=>`<div class="ilc"><div class="ilu"><span class="ile">${e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?'}${e.ayniEtap?' · SİZİN ETAP':''}</span><span class="ild">Yayında${e.gun!=null?' · '+e.gun+' gün':''}</span></div>
+EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').format(Math.round(v))+' TL';
+  const A=S.ilanlar.filter(e=>e.aktif!==false),m2=+S.m2||0,fy=+S.fiyat||0,u=(fy&&m2)?fy/m2:0;
+  const med=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);return a.length?a[Math.floor((a.length-1)/2)]:null};
+  const mt=med(A.map(e=>e.tlm2)),mg=med(A.map(e=>e.gun));
+  let ozet='';
+  if(u){const ucuz=A.filter(e=>e.tlm2>u).length,pah=A.filter(e=>e.tlm2<u).length,yuzde=A.length?Math.round(pah/A.length*100):0;
+    const ad=yuzde<=25?'Uygun fiyat bandında':yuzde<=75?'Piyasa aralığında':'Üst fiyat bandında';
+    ozet=`<div class="ozt"><span class="ile">SİZİN FİYATINIZ · ${tlf(fy)}</span><b>${ad}</b><p>m² fiyatınız <b>${tlf(u)}</b>. Yayındaki ${A.length} ilanın <b>${ucuz}</b> tanesi daha pahalı, <b>${pah}</b> tanesi daha ucuz.${mt?` Ortanca m² fiyatı ${tlf(mt)}.`:''}${mg!=null?` İlanlar ortanca ${mg} gündür satışta.`:''}</p></div>`}
+  else ozet=`<div class="ozt"><span class="ile">YAYINDAKİ İLANLAR</span><b>${A.length} alternatif</b><p>${mt?`Ortanca m² fiyatı ${tlf(mt)}.`:''}${mg!=null?` İlanlar ortanca ${mg} gündür satışta.`:''}</p></div>`;
+  const items=A.map(e=>Object.assign({},e));
+  if(u)items.push({sen:true,fiyat:fy,tlm2:u,m2:m2,etap:S.etap==='bilinmiyor'?'':S.etap,ayniEtap:true,kat:S.kat||''});
+  const K={etap:(a,b)=>(b.sen?1:0)-(a.sen?1:0)||(b.ayniEtap-a.ayniEtap)||(+a.etap-+b.etap)||(a.fiyat-b.fiyat),fiyat:(a,b)=>a.fiyat-b.fiyat,m2:(a,b)=>a.tlm2-b.tlm2,buyuk:(a,b)=>a.m2-b.m2,gun:(a,b)=>(b.gun||0)-(a.gun||0)};
+  const L=items.sort(K[sr]);
+  return `<div class="il"><h2 style="font-size:25px;line-height:1.1;letter-spacing:-.02em">${u?'Fiyatınız piyasada nerede?':'Dairenize alternatif ilanlar'}</h2>
+  <p class="metin">Emlak Konut Yeni Fikirtepe'de şu an yayında olan ${esc(S.oda)} daireler. Bu bir değerleme değil; ilan fiyatlarıdır.</p>${ozet}
+  <div class="srl">${[['etap','Etap'],['fiyat','Fiyat'],['m2','m² fiyatı'],['buyuk','Büyüklük'],['gun','Bekleme']].map(x=>`<button class="cip ${sr===x[0]?'sec':''}" data-a="sira" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="ill">${L.map(e=>`<div class="ilc${e.sen?' sen':''}"><div class="ilu"><span class="ile">${e.sen?'SİZİN DAİRENİZ':(e.etap?String(e.etap).padStart(2,'0')+'. ETAP':'ETAP ?')+(e.ayniEtap?' · SİZİN ETAP':'')}</span><span class="ild">${e.sen?'':'Yayında'+(e.gun!=null?' · '+e.gun+' gündür':'')}</span></div>
    <b class="ilf">${tlf(e.fiyat)}</b><span class="ila">${esc(S.oda)} · ${e.m2} m²${e.kat?' · '+esc(String(e.kat))+'. kat':''} · ${tlf(e.tlm2)}/m²</span></div>`).join('')}</div></div>`};
 // alt çubuk
 function alt(){const E=S.ekran;
   if(E==='acilis')return `<button class="dugme" data-a="basla">Etabımı seçeceğim →</button><span class="altnot">Sonucu görmek için telefon gerekmez</span>`;
   if(E==='talep')return `<div class="ikili"><a href="tel:${TEL}">Hemen arayın</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a></div>`;
   const y=yetersizYol(),soru=['site','etap','oda','m2'].includes(E);
-  const yazi={site:'Devam',etap:'Devam',oda:'Değerimi göster',m2:'Değerimi göster',sonucA:'Ücretsiz özel raporumu aç',sonucB:'Kişisel değerlendirmemi iste',kayit:y?'Kişisel değerlendirmemi talep et':'Özel raporumu oluştur',niyet:y?'Talebimi tamamla':'Raporumu göster'}[E];
+  const yazi={site:'Devam',etap:'Devam',oda:'İlanlarda yerimi göster',m2:'İlanlarda yerimi göster',sonucA:'Ücretsiz özel raporumu aç',sonucB:'Kişisel değerlendirmemi iste',kayit:y?'Kişisel değerlendirmemi talep et':'Özel raporumu oluştur',niyet:y?'Talebimi tamamla':'Raporumu göster'}[E];
   const not={sonucA:'Ücretsiz · Üyelik zorunluluğu yok · Satış zorunluluğu yok',sonucB:'Ücretsiz · Satış zorunluluğu yok',kayit:'Şifre, e-posta ya da üyelik yok'}[E];
   return `<button class="dugme" data-a="ileri" aria-disabled="${pasif()||S.yuk}">${S.yuk?'Lütfen bekleyin…':yazi}</button>
    ${soru?`<a class="altlink" href="tel:${TEL}">Umut Tokkuş ile görüşün</a>`:''}${not?`<span class="altnot">${not}</span>`:''}${E==='niyet'?'<button class="gec" data-a="gec">Şimdilik geç</button>':''}`}
@@ -394,6 +414,7 @@ function pasif(){const E=S.ekran;return (E==='site'&&!S.site)||(E==='etap'&&!S.e
 function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=(S.yuk&&S.ekran==='oda')?'':`<div class="ic2">${alt()}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan()}
 function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=true;const p=a.selectionStart;ciz();const b=$('ara');b.focus();b.setSelectionRange(p,p)};a.onfocus=()=>{if(!S.menu){S.menu=true;ciz();const b=$('ara');b.focus()}}}
+  const fz=$('fyt');if(fz)fz.oninput=()=>{const d=fz.value.replace(/\D/g,'').slice(0,10);S.fiyat=d?+d:0;fz.value=d?new Intl.NumberFormat('tr-TR').format(d):''};
   const m=$('m2');if(m)m.oninput=()=>{S.m2=m.value.replace(/\D/g,'').slice(0,3);m.value=S.m2;if(S.m2Hata&&+S.m2>=20){S.m2Hata=false;ciz();$('m2').focus()}};
   const k=$('kat');if(k)k.oninput=()=>{S.kat=k.value.replace(/\D/g,'').slice(0,2);k.value=S.kat;if(S.kat&&S.giris){S.giris=false;ciz();$('kat').focus()}};
   ['ad','tel'].forEach(n=>{const e=$(n);if(e)e.oninput=()=>{S[n]=e.value;const b=document.querySelector('[data-a=ileri]');if(b)b.setAttribute('aria-disabled',pasif())}});
@@ -422,7 +443,7 @@ async function ileri(){const E=S.ekran;
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
     olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
     await new Promise(z=>setTimeout(z,Math.max(0,3600-(Date.now()-t0))));S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
-    S.ilanlar=r.ilanlar||[];S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
+    S.ilanlar=r.ilanlar||[];S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;if(S.ilanlar&&S.ilanlar.length&&S.sonuc.satis)S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
   if(E==='sonucA'||E==='sonucB')return git('kayit');
   if(E==='kayit')return kaydet();
   if(E==='niyet')return niyetBitir()}
