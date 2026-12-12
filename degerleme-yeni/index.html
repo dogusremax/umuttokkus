@@ -293,8 +293,8 @@ const geri=()=>history.back();
 function ust(){return S.ekran==='acilis'?'':ust0()}
 function ust0(){const E=S.ekran,soru=['site','etap','oda','m2'].includes(E),geriVar=!!ONCE[E];
   const say=E==='oda'?2:1;
-  return `<div class="sat">${geriVar?`<button class="geri" data-a="geri" aria-label="Önceki adım">${IK.geri}</button>`:''}<div class="marka"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:26px;width:auto;display:block"><small>${soru?'FİKİRTEPE · ÖN DEĞERLENDİRME':'FİKİRTEPE · DEĞERLEME'}</small></div><a class="tel" href="tel:${TEL}" aria-label="Umut Tokkuş'u ara: ${TELY}">${IK.tel}</a></div>
-  ${E==='site'?'<h1>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</h1><p class="alt">3 kısa soru · Ücretsiz ön değerlendirme</p>':''}
+  return `<div class="sat">${geriVar?`<button class="geri" data-a="geri" aria-label="Önceki adım">${IK.geri}</button>`:''}<div class="marka"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:26px;width:auto;display:block"><small>${soru?'FİKİRTEPE · İLAN PİYASASI':'FİKİRTEPE · İLAN PİYASASI'}</small></div><a class="tel" href="tel:${TEL}" aria-label="Umut Tokkuş'u ara: ${TELY}">${IK.tel}</a></div>
+  ${E==='site'?'<h1>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</h1><p class="alt">2 kısa adım · Ücretsiz</p>':''}
   ${soru?`<div class="ilerleme" style="padding-top:2px"><span class="on"></span><span class="${say>=2?'on':''}"></span><em>${say}/2</em></div>`:''}`}
 // ekranlar
 const EK={
@@ -328,7 +328,7 @@ const EK={
     <div class="odalar kul">${['Boş','Kiracılı','Kendim oturuyorum'].map(k=>`<button class="cip ${S.kullanim===k?'sec':''}" data-a="kul" data-v="${k}">${k}</button>`).join('')}</div></div>
    ${S.hata?`<div class="uyari">${esc(S.hata)}</div>`:''}</div>`},
  sonucA(){const s=S.sonuc.satis,k=S.sonuc.kira;
-  return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">ÖN DEĞERLENDİRME</span><h2 style="font-size:19px;margin-top:2px">${esc(S.sonuc.proje.ad)}</h2><span>${esc([S.oda,S.m2+' m² brüt',katAd()].filter(Boolean).join(' · '))}</span></div>
+  return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">İLAN PİYASASI</span><h2 style="font-size:19px;margin-top:2px">${esc(S.sonuc.proje.ad)}</h2><span>${esc([S.oda,S.m2+' m² brüt',katAd()].filter(Boolean).join(' · '))}</span></div>
    <div class="deger"><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12.5px;color:var(--gri)">Tahmini değer aralığı · ${s.endeksli?'mahalle endeksi':'ilan bazlı'}</span><b class="aralik">${tl(s.alt)} – ${tl(s.ust)}<small>milyon TL</small></b></div>
     <div class="ref"><span>${s.endeksli?'Referans değer (endeks m² × brüt m²)':'Referans değer (ortanca emsal)'}</span><b>${tam(s.referans)}</b></div>
     <div class="rozetler"><span>${s.endeksli?`Kaynak: <b>sahibinden Emlak Endeksi · ${esc(s.endeksAy||'')}</b>`:`Veri kalitesi: <b>${esc(s.kalite)} · ${s.n} emsal</b>`}</span><span>Veri: <b>${esc(tarih(s.veriTarihi))}</b></span></div></div>
@@ -338,19 +338,19 @@ const EK={
     <h3>Peki, daireniz rakiplerine göre nerede?</h3>
     ${[['Rakip daireleriniz','Benzer daireler hangi fiyatlardan satışta?'],['Fiyat konumunuz','Mülkünüz piyasada nerede?'],['Piyasa hareketleri','İlanlar ne kadar süredir alıcı bekliyor?']].concat(k&&k.yeterli?[['Kira potansiyeliniz','Yeterli kiralık veri olduğu için dahil']]:[]).map(v=>`<div class="madde">${IK.tik('#d9b66a')}<div><b>${v[0]}</b><span>${v[1]}</span></div></div>`).join('')}</div>`},
  sonucB(){const s=S.sonuc&&S.sonuc.satis;
-  return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">${(S.ilanlar&&S.ilanlar.length)?'İLANLARDA EMSALLER':'ÖN DEĞERLENDİRME'}</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
+  return `<div class="kart"><div class="baslik" style="gap:2px"><span class="ust-not">${(S.ilanlar&&S.ilanlar.length)?'İLANLARDA EMSALLER':'İLAN PİYASASI'}</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
    ${(S.ilanlar&&S.ilanlar.length)?EK.ilanList():''}
    ${(S.ilanlar&&S.ilanlar.length)?'':'<h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">Size tahmini bir rakam vermek istemiyorum.</h2>'}
    ${(S.ilanlar&&S.ilanlar.length)?'':`<p class="metin">${S.site&&S.site.yok?'Siteniz henüz veri tabanımızda tanımlı değil.':S.etap==='bilinmiyor'?'Etap bilinmeden güvenilir bir karşılaştırma yapılamaz.':'Sitenizdeki güncel emsal sayısı güvenilir bir değerleme yapmak için yeterli değil.'}</p>`}
-   <p class="metin">Bölgedeki deneyimim ve mülkünüzün özellikleri doğrultusunda size özel bir değerlendirme hazırlayabilirim.</p>
+   <p class="metin">Mülkünüzün gerçek değerini ilan fiyatlarına bakmadan, yerinde ve emsal satışlarla birlikte konuşabiliriz.</p>
 
    <span class="imza">UMUT TOKKUŞ · RE/MAX DOĞUŞ BROKER</span></div>`},
  kayit(){const y=yetersizYol(),h=S.alanHata;
-  return `<div class="kart"><div class="baslik"><h2>${y?'Kişisel değerlendirme talebi':'Kişiye özel raporunuz'}</h2><span>${esc(ozet())}</span></div>
+  return `<div class="kart"><div class="baslik"><h2>${y?'Değerleme için arama talebi':'Kişiye özel raporunuz'}</h2><span>${esc(ozet())}</span></div>
    <label class="alan ${h.ad?'bad':''}"><span>Ad soyad <i>· zorunlu</i></span><input id="ad" value="${esc(S.ad)}" placeholder="Adınız ve soyadınız" autocomplete="name">${h.ad?`<span class="hata">${esc(h.ad)}</span>`:''}</label>
    <label class="alan ${h.tel?'bad':''}"><span>Cep telefonu <i>· zorunlu</i></span><input id="tel" value="${esc(S.tel)}" placeholder="05xx xxx xx xx" type="tel" inputmode="tel" autocomplete="tel">${h.tel?`<span class="hata">${esc(h.tel)}</span>`:''}</label>
    <input class="bal" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-   <div class="bilgi">${IK.kilit}<span>${y?'Talebinizi aldıktan sonra mülkünüzü bizzat inceleyip size dönüş yapacağım. Değerlendirmeniz hazır olduğunda size özel bağlantıyla iletilir.':'Raporunuz kayıttan hemen sonra bu ekranda açılır. Size özel bağlantısını WhatsApp’tan da alabilir, istediğiniz zaman tekrar açabilirsiniz.'}</span></div>
+   <div class="bilgi">${IK.kilit}<span>${y?'Talebinizi aldıktan sonra sizi bizzat arayıp mülkünüzün değerlemesini konuşacağım.':'Raporunuz kayıttan hemen sonra bu ekranda açılır. Size özel bağlantısını WhatsApp’tan da alabilir, istediğiniz zaman tekrar açabilirsiniz.'}</span></div>
    <span style="font-size:12.5px;color:var(--gri2);line-height:1.45">Verileriniz <a href="#" data-a="aydinlatma">aydınlatma metninde</a> açıklandığı gibi yalnızca bu talep için işlenir.</span>
    <label class="onay"><input type="checkbox" id="izin" ${S.izin?'checked':''}><span>Raporumla ilgili güncellemeleri WhatsApp'tan almak istiyorum. <i>(İsteğe bağlı)</i></span></label>
    <label class="onay"><input type="checkbox" id="pazarlama" ${S.pazarlama?'checked':''}><span>Kampanya ve hizmet tanıtımı için ticari elektronik ileti almayı kabul ediyorum. <i>(İsteğe bağlı, rapor için gerekmez)</i></span></label>
@@ -359,8 +359,8 @@ const EK={
    ${NIYET.map(n=>`<button class="secim ${S.niyet===n[0]?'sec':''}" data-a="niyet" data-v="${n[0]}" role="radio" aria-checked="${S.niyet===n[0]}"><span class="r"></span><span>${n[1]}</span></button>`).join('')}
    <span class="kucuk">Yanıt vermeden de ${yetersizYol()?'talebinizi tamamlayabilirsiniz':'raporunuza geçebilirsiniz'}.</span>
    ${S.hata?`<div class="uyari">${esc(S.hata)}</div>`:''}</div>`},
- talep(){return `<div class="kart"><div class="tamam">${IK.tik()}</div><h2 style="font-size:26px;line-height:1.1">${yetersizYol()?'Kişisel değerlendirme talebiniz alındı.':'Teşekkürler. Raporunuz hazırlanıyor.'}</h2>
-   <p class="metin">${yetersizYol()?'Mülkünüzün bilgilerini bizzat inceleyip sizinle iletişime geçeceğim. Satış zorunluluğu yoktur.':'Umut Tokkuş dairenizi kendisi inceleyecek. Onayından sonra kişisel raporunuz size iletilir. Satış zorunluluğu yoktur.'}</p>
+ talep(){return `<div class="kart"><div class="tamam">${IK.tik()}</div><h2 style="font-size:26px;line-height:1.1">${yetersizYol()?'Talebiniz alındı. Sizi arayacağım.':'Teşekkürler. Raporunuz hazırlanıyor.'}</h2>
+   <p class="metin">${yetersizYol()?'Mülkünüzün değerlemesi için sizi bizzat arayacağım. Satış zorunluluğu yoktur.':'Umut Tokkuş dairenizi kendisi inceleyecek. Onayından sonra kişisel raporunuz size iletilir. Satış zorunluluğu yoktur.'}</p>
    <div class="kutu" style="justify-content:flex-start"><span><b style="font:700 13.5px Figtree,sans-serif">Mülk:</b> ${esc(ozet())}</span></div>
    ${!yetersizYol()&&S.kayit&&S.kayit.t&&window.RAPOR_YOL?`<a class="onizl" href="${esc(window.RAPOR_YOL)}#${esc(S.kayit.t)}">ÖNİZLEME: raporu şimdi aç</a>`:''}<div style="display:flex;flex-direction:column;gap:8px"><span class="etiket">Sizi ne zaman arayalım? <i>(isteğe bağlı)</i></span>
     <div class="zaman">${ZAMAN.map(z=>`<button class="cip ${S.zaman===z?'sec':''}" data-a="zaman" data-v="${z}">${z}</button>`).join('')}</div>${S.zaman?'<span class="kucuk">Tercihiniz kaydedildi.</span>':''}</div>
@@ -405,7 +405,7 @@ function alt(){const E=S.ekran;
   if(E==='acilis')return `<button class="dugme" data-a="basla">Etabımı seçeceğim →</button><span class="altnot">Sonucu görmek için telefon gerekmez</span>`;
   if(E==='talep')return `<div class="ikili"><a href="tel:${TEL}">Hemen arayın</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a></div>`;
   const y=yetersizYol(),soru=['site','etap','oda','m2'].includes(E);
-  const yazi={site:'Devam',etap:'Devam',oda:'İlanlarda yerimi göster',m2:'İlanlarda yerimi göster',sonucA:'Ücretsiz özel raporumu aç',sonucB:'Kişisel değerlendirmemi iste',kayit:y?'Kişisel değerlendirmemi talep et':'Özel raporumu oluştur',niyet:y?'Talebimi tamamla':'Raporumu göster'}[E];
+  const yazi={site:'Devam',etap:'Devam',oda:'İlanlarda yerimi göster',m2:'İlanlarda yerimi göster',sonucA:'Ücretsiz özel raporumu aç',sonucB:'Değerleme için beni arayın',kayit:y?'Değerleme için beni arayın':'Özel raporumu oluştur',niyet:y?'Talebimi tamamla':'Raporumu göster'}[E];
   const not={sonucA:'Ücretsiz · Üyelik zorunluluğu yok · Satış zorunluluğu yok',sonucB:'Ücretsiz · Satış zorunluluğu yok',kayit:'Şifre, e-posta ya da üyelik yok'}[E];
   return `<button class="dugme" data-a="ileri" aria-disabled="${pasif()||S.yuk}">${S.yuk?'Lütfen bekleyin…':yazi}</button>
    ${soru?`<a class="altlink" href="tel:${TEL}">Umut Tokkuş ile görüşün</a>`:''}${not?`<span class="altnot">${not}</span>`:''}${E==='niyet'?'<button class="gec" data-a="gec">Şimdilik geç</button>':''}`}
