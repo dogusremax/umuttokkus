@@ -161,7 +161,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 <div class="in"><div class="creds">
  <div><span class="n ab">24</span><small>yıllık gayrimenkul tecrübesi</small></div>
  <div><span class="n ab co">2024</span><small><b>RE/MAX Hall of Fame</b><br>Uluslararası Yaşam Boyu Kariyer Ödülü</small></div>
- <div><span class="n ab">2026</span><small><b>RE/MAX Avrupa</b><br>Bronze Kategori Ödülü</small></div>
+ <div><span class="n ab">2026</span><small><b>RE/MAX Europe</b><br>Bronze Award</small></div>
 </div></div>
 
 <section id="bolgeler"><div class="in">
@@ -219,7 +219,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
   <div><b class="ab">2009</b><span>Türkiye 3.lüğü</span></div>
   <div><b class="ab">2021</b><span>RE/MAX ile ortaklık</span></div>
   <div><b class="ab">2024</b><span>RE/MAX Hall of Fame</span></div>
-  <div class="now"><b class="ab co">2026</b><span>RE/MAX Avrupa Bronze Kategori Ödülü</span></div>
+  <div class="now"><b class="ab co">2026</b><span>RE/MAX Europe Bronze Award</span></div>
  </div>
 </div></section>
 
@@ -272,7 +272,7 @@ footer details{max-width:640px}footer summary{cursor:pointer}
 const API='https://script.google.com/macros/s/AKfycbylNnt48KJxD-HBqoopEfYZjv4A06hKo3RjUclILLh9g8bDIno73dDti_PUFECC4F0utg/exec';
 const $=s=>document.querySelector(s);
 // yillar seridi
-(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2024:'Hall of Fame',2026:'Bronze ödülü'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
+(function(){const M={2002:'Başlangıç',2006:'İlk ofis',2009:'Türkiye 3.lüğü',2021:'RE/MAX ortaklık',2024:'Hall of Fame',2026:'Bronze Award'};let h='';for(let y=2002;y<=2026;y++){const m=M[y];h+=`<span class="${m?'c':''}"><b>${y}</b>${m?`<i>${m}</i>`:''}</span>`}$('#tk').innerHTML=h+h})();
 // konu secimi
 document.querySelectorAll('[data-konu]').forEach(a=>a.addEventListener('click',()=>{const s=document.querySelector('select[name=konu]');[...s.options].forEach(o=>{if(o.text===a.dataset.konu)s.value=o.text})}));
 // gorunum animasyonu
