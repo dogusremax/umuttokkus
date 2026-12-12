@@ -275,6 +275,7 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 @keyframes stp{0%,100%{box-shadow:0 0 0 0 rgba(241,237,230,.0)}50%{box-shadow:0 0 0 6px rgba(241,237,230,.14)}}
 @media (prefers-reduced-motion:reduce){.stb{animation:none}}
 .tumb{height:46px;border-radius:12px;background:transparent!important;border:1px solid #3A3A42!important;color:#B9B4AB!important;font:700 14px Manrope,sans-serif!important;box-shadow:none!important;letter-spacing:0}.tumb span{color:#FF4F2E}
+.acikn{border:1px solid #FF4F2E;background:#2a1510;border-radius:14px;padding:12px 14px;font:700 14px Manrope,DM,sans-serif;color:#F1EDE6;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -295,7 +296,8 @@ const tl=n=>(Math.round(n/1e4)/100).toLocaleString('tr-TR',{minimumFractionDigit
 const tam=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tarih=d=>{if(!d)return '—';const[y,m,g]=String(d).slice(0,10).split('-');return `${+g} ${AY[m-1]} ${y}`};
 const Q=new URLSearchParams(location.search),UTM=[Q.get('utm_source')||'',Q.get('utm_medium')||'',Q.get('utm_campaign')||''].join('|').replace(/^\|+$/,'');
-const SID=Math.random().toString(36).slice(2,12);   // oturumluk, saklanmaz
+const SID=Math.random().toString(36).slice(2,12);
+const DID=(()=>{try{let d=localStorage.getItem('fkdid');if(!d){d=Math.random().toString(36).slice(2,14)+Date.now().toString(36);localStorage.setItem('fkdid',d)}return d}catch(e){return SID+SID}})();const MUAF=/[?&]sinirsiz=umut-test-1213/.test(location.search)?'umut-test-1213':'';   // oturumluk, saklanmaz
 const api=b=>window.TEST_API?window.TEST_API(Object.assign({action:'pd'},b)):fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd',onz:window.ONZ},b))}).then(r=>r.json());
 const olay=o=>{if(window.TEST_API)return;try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pd',islem:'fkOlay',sid:SID,olay:o,utm:UTM}),keepalive:true})}catch(e){}};
 olay('ziyaret');
@@ -322,7 +324,7 @@ const yetersizYol=()=>(ekMi()&&S.etap==='bilinmiyor')||(S.site&&S.site.yok)||(S.
 const katAd=()=>S.giris?'giriş kat':S.kat?S.kat+'. kat':'';
 const siteAd=()=>!S.site?'':ekMi()?(S.etap==='bilinmiyor'?'Emlak Konut YF · etap bilinmiyor':S.etap?'Emlak Konut YF · '+S.etap+'. Etap':EKAD):S.site.yok?(S.ara||'Listede olmayan site'):S.site.ad;
 const ozet=(o)=>[siteAd(),o&&o.oda===false?'':S.oda,o&&o.m2===false?'':(S.m2&&!S.m2Yok?S.m2+' m²':''),o&&o.m2===false?'':katAd()].filter(Boolean).join(' · ');
-const ONCE={etap:'acilis',oda:'etap',m2:'oda',sonucA:'oda',sonucB:'oda',kayit:()=>yetersizYol()?'sonucB':'sonucA',niyet:'kayit'};
+const ONCE={limit:'oda',etap:'acilis',oda:'etap',m2:'oda',sonucA:'oda',sonucB:'oda',kayit:()=>yetersizYol()?'sonucB':'sonucA',niyet:'kayit'};
 let ANIM=false;const git=e=>{S.ekran=e;S.menu=false;S.hata='';S.alanHata={};ANIM=true;ciz();ANIM=false;scrollTo(0,0);history.pushState({e},'' )};
 addEventListener('popstate',ev=>{const o=ONCE[S.ekran];if(['rapor','talep'].includes(S.ekran)){history.pushState({},'');return}if(o){S.ekran=typeof o==='function'?o():o;ciz();scrollTo(0,0)}});
 history.replaceState({e:'acilis'},'');
@@ -488,7 +490,7 @@ function alt(){const E=S.ekran;
    ${soru?`<a class="altlink" href="tel:${TEL}">Umut Tokkuş ile görüşün</a>`:''}${not?`<span class="altnot">${not}</span>`:''}${E==='niyet'?'<button class="gec" data-a="gec">Şimdilik geç</button>':''}`}
 const kayitTamam=()=>S.ad.trim().length>2&&S.tel.replace(/\D/g,'').length>=10;
 function pasif(){const E=S.ekran;return (E==='site'&&!S.site)||(E==='etap'&&!S.etap)||(E==='oda'&&!S.oda)||(E==='kayit'&&!kayitTamam())}
-function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=(S.yuk&&S.ekran==='oda')?'':`<div class="ic2">${alt()}</div>`;
+function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||(S.acik&&S.ekran==='sonucB'))?'':`<div class="ic2">${alt()}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan()}
 function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=true;const p=a.selectionStart;ciz();const b=$('ara');b.focus();b.setSelectionRange(p,p)};a.onfocus=()=>{if(!S.menu){S.menu=true;ciz();const b=$('ara');b.focus()}}}
   const fz=$('fyt');if(fz)fz.oninput=()=>{const d=fz.value.replace(/\D/g,'').slice(0,10);S.fiyat=d?+d:0;fz.value=d?new Intl.NumberFormat('tr-TR').format(d):''};
@@ -500,7 +502,8 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]
   if(a==='geri')return geri();
   if(a==='basla')return git('etap');
   if(a==='sira'){S.sira=v;ciz();return}
-  if(a==='tum'){S.tum=true;ciz();return}
+  if(a==='tum'){if(!S.acik){S.donus='tum';return git('kayit')}S.tum=true;ciz();return}
+  if(a==='kayitGit'){S.donus='limit';return git('kayit')}
   if(a==='fikir'){S.fikir=v;S.fiyatHata=false;if(v==='yok')S.fiyat=0;ciz();if(v==='var'){const f=$('fyt');if(f)f.focus()}return}
   if(a==='aydinlatma'){ev.preventDefault();$('aydMetin').innerHTML=AYD(HUKUK);$('aydinlatma').showModal();return}
   if(a==='site'){S.site=SITELER()[+t.dataset.i];S.menu=false;S.ara='';S.etap='';S.sonuc=null;ciz();return}
@@ -520,7 +523,8 @@ async function ileri(){const E=S.ekran;
   if(E==='etap')return git('oda');
   if(E==='oda'){if(!S.oda)return;if(!S.fikir||(S.fikir==='var'&&!(+S.fiyat>=500000))){S.fiyatHata=true;return ciz()}S.m2Yok=true;S.m2=({'1+1':'60','2+1':'95','3+1':'130','4+1':'170','5+1':'210','5+1 üzeri':'260'})[S.oda]||'130';
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
-    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();for(let w=0;w<40&&!PROJE.length;w++)await new Promise(z=>setTimeout(z,150));let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
+    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();for(let w=0;w<40&&!PROJE.length;w++)await new Promise(z=>setTimeout(z,150));let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID,did:DID,muaf:MUAF})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
+    if(r&&r.limit){S.yuk=false;S.limit=true;S.donus='limit';return git('limit')}
     await new Promise(z=>setTimeout(z,Math.max(0,3600-(Date.now()-t0))));S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
     S.ilanlar=r.ilanlar||[];S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;if(S.ilanlar&&S.ilanlar.length&&S.sonuc.satis)S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
   if(E==='sonucA'||E==='sonucB')return git('kayit');
@@ -531,7 +535,7 @@ async function kaydet(){if(S.yuk)return;S.yuk=true;S.hata='';ciz();const y=yeter
   let r;try{r=y?await api(Object.assign({islem:'fkGorusme',kisisel:true,projeId:projeId(),proje:projeId()?'':siteAd()},ortak)):await api(Object.assign({islem:'fkBasvuru',bolge:'fikirtepe',projeId:projeId()},ortak))}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
   S.yuk=false;
   if(!r.ok){S.hata=r.hata||'Kaydedilemedi.';S.alanHata=r.alanlar||{};return ciz()}
-  if(y)S.talep=r;else S.kayit=r;git('niyet')}
+  if(y)S.talep=r;else S.kayit=r;if(S.donus==='tum'){S.acik=true;S.tum=true;S.donus='';return git('sonucB')}git('niyet')}
 async function niyetBitir(){if(S.yuk)return;const y=yetersizYol();
   if(S.niyet){S.yuk=true;ciz();try{if(y&&S.talep&&S.talep.a)await api({islem:'fkTalepEk',a:S.talep.a,niyet:S.niyet});else if(S.kayit&&S.kayit.t)await api({islem:'fkAksiyon',t:S.kayit.t,tip:'niyet',deger:S.niyet})}catch(e){}S.yuk=false}
   if(y||window.RAPOR_YOL)return git('talep');
@@ -546,6 +550,11 @@ const AYD=h=>{h=h||{veriSorumlusu:'UMT GROUP Gayrimenkul Yatırım Danışmanlı
  <p><b>Aktarım ve hizmet sağlayıcılar:</b> Kayıtlar Google (Google Workspace / Apps Script) üzerinde tutulur; site GitHub Pages’te yayınlanır; WhatsApp mesajları Meta altyapısıyla iletilir. Kişisel değerlendirmede yapay zekâ hizmetine yalnız daire bilgileri gönderilir, adınız ve telefonunuz gönderilmez. Bu hizmet sağlayıcıların bir kısmı yurt dışındadır.</p>
  <p><b>Haklarınız:</b> KVKK m.11 kapsamındaki haklarınızı ${esc(h.iletisim||'0216 315 15 15')} üzerinden kullanabilir, izinlerinizi istediğiniz zaman geri alabilirsiniz.</p>
  <p style="font-size:12px;color:#5d636e">Metin sürümü ${esc(h.surum||'')}${h.inceleme?' · '+esc(h.inceleme):''}</p>`};
+EK.limit=()=>`<div class="kart"><div class="baslik"><span class="eyb">YENİ FİKİRTEPE · İLAN PİYASASI</span><h2>Bugünkü sorgu hakkınız doldu</h2></div>
+  <p style="color:#B9B4AB;font-size:16px;line-height:1.5">Şu an için üç sorguya izin veriyoruz. Dairenizin ilanlardaki yerini ve fiyatını birlikte, size özel konuşalım.</p>
+  <button class="dugme" data-a="kayitGit">Değerleme için beni arayın</button><span class="kucuk">Ücretsiz · Satış zorunluluğu yok</span></div>`;
+const _kay=EK.kayit;EK.kayit=()=>{let h=_kay();if(S.donus==='tum')h=h.replace('Değerleme için arama talebi','Tüm ilanları görün').replace('Talebinizi aldıktan sonra sizi bizzat arayıp mülkünüzün değerlemesini konuşacağım.','Adınızı ve telefonunuzu bırakın; tüm ilanlar hemen açılır. Ayrıca sizi bizzat arayıp değerlemeyi konuşacağım.');return h};
+const _il=EK.ilanList;EK.ilanList=()=>{let h=_il();if(S.acik){h=h.replace(/<button[^>]*data-a="ileri"[^>]*>[^<]*<\/button>/g,'');h=h.replace('<div class="il">','<div class="il"><div class="acikn">Talebiniz alındı, sizi arayacağım. Tüm ilanlar aşağıda.</div>')}return h};
 api({islem:'fkProjeler',bolge:'fikirtepe'}).then(j=>{PROJE=j.projeler||[];HUKUK=j.hukuk||null;if(S.ekran!=='acilis')ciz()}).catch(()=>{S.hata='Bağlantı kurulamadı.';ciz()});
 addEventListener('resize',()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));
 ciz();
