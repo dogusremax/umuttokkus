@@ -404,7 +404,7 @@ async function ileri(){const E=S.ekran;
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
     olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
     await new Promise(z=>setTimeout(z,Math.max(0,3600-(Date.now()-t0))));S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
-    S.sonuc=r.sonuc;S.sonuc.proje=r.proje;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
+    S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
   if(E==='sonucA'||E==='sonucB')return git('kayit');
   if(E==='kayit')return kaydet();
   if(E==='niyet')return niyetBitir()}
