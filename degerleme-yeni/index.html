@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Daireniz hangi etapta? · Umut Tokkuş</title>
+<title>Dairenizin gerçek değerini biliyor musunuz? · Umut Tokkuş</title>
 <meta name="description" content="Fikirtepe'deki dairenizin değerini 3 kısa soruda öğrenin. Ücretsiz, satış zorunluluğu yok.">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -189,7 +189,7 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .ac .br b{font:700 14px 'Bricolage Grotesque',Archivo,sans-serif;letter-spacing:.2em;white-space:nowrap}
 .ac .br small{font:700 10px Manrope,sans-serif;letter-spacing:.12em;color:#FF4F2E;white-space:nowrap}
 .ac .yaz{position:absolute;left:24px;right:24px;bottom:calc(var(--alt-h) + 12px)}
-.ac h1{margin:0;font:800 54px/.96 'Bricolage Grotesque',Archivo,sans-serif;letter-spacing:-2.2px}
+.ac h1{margin:0;font:800 44px/1 'Bricolage Grotesque',Archivo,sans-serif;letter-spacing:-2.2px}
 .ac h1 i{font-style:normal;color:#FF4F2E}
 .ac p{margin:14px 0 0;font-size:16px;line-height:1.45;color:#B9B4AB}
 @media (prefers-reduced-motion:reduce){.ac .mq div{animation:none!important}}
@@ -265,7 +265,7 @@ const EK={
  acilis(){const rows=[0,1,2,3,4].map(r=>{let it='';for(let n=2;n<=19;n++){it+=`<span class="${n===5&&r===1?'cx':''}">${String(n).padStart(2,'0')}</span>`}return `<div class="mq m${r%2} ${r%2?'k':''}"><div>${it}${it}</div></div>`}).join('');
   return `<section class="ac"><div class="rows" aria-hidden="true">${rows}</div><div class="g1"></div><div class="g2"></div>
    <div class="br"><b>UMUT TOKKUŞ</b><small>EMLAK KONUT YENİ FİKİRTEPE</small></div>
-   <div class="yaz"><h1>Daireniz hangi etapta<i>?</i></h1><p>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</p></div></section>`},
+   <div class="yaz"><h1>Dairenizin gerçek değerini biliyor musunuz<i>?</i></h1><p>Satmak zorunda değilsiniz. Ama değerini bilmelisiniz.</p></div></section>`},
  etap(){const E=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap);
   return `<div class="kart"><div class="baslik"><span class="eyb">EMLAK KONUT YENİ FİKİRTEPE</span><h2>Daireniz hangi etapta?</h2></div>
    <div class="etaplar">${E.map(p=>`<button class="cip ${String(S.etap)===String(p.etap)?'sec':''}" data-a="etap" data-v="${esc(p.etap)}" aria-label="${esc(p.etap)}. Etap">${String(p.etap).padStart(2,"0")}</button>`).join('')}</div>
