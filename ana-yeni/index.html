@@ -124,6 +124,8 @@ textarea{resize:vertical;min-height:74px}
 footer{margin-top:110px;border-top:1px solid var(--ln);padding:34px 0 48px;color:var(--mu);font-size:13px}
 footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer details{max-width:640px}footer summary{cursor:pointer}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:2px solid var(--ln)}.tl div{position:relative;padding:34px 20px 0 0}.tl div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #6b6760}.tl .now::before{background:var(--co);border-color:var(--co)}.tl b{display:block;font-size:clamp(28px,3.6vw,46px);margin-bottom:8px}.tl span{color:#b9b4ab;font-size:15.5px}
+@media(max-width:760px){.tl{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ln);margin-left:6px;margin-top:50px}.tl div{padding:0 0 30px 26px}.tl div::before{left:-8px;top:8px}}
 .soc{display:flex;gap:12px;flex-wrap:wrap}.soc a{border:1px solid #3A3A42;border-radius:22px;padding:10px 20px;font:700 14px DM Sans}.soc a:hover{border-color:var(--co);color:var(--co)}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.tick div{animation:none}}
@@ -204,6 +206,13 @@ footer details{max-width:640px}footer summary{cursor:pointer}
    <p>Ofisimizde çalışan ekibimle her işlemi tek bir standartta yürütüyoruz. Kendi geliştirdiğimiz dijital araçlarla da müşterilerimize piyasayı açık ve ölçülebilir şekilde gösteriyoruz.</p>
    <div class="chips"><span>Gayrimenkul</span><span>Liderlik</span><span>Teknoloji</span><span>İstanbul · KKTC</span></div>
   </div>
+ </div>
+
+ <div class="tl rv">
+  <div><b class="ab">2002</b><span>Sektöre giriş</span></div>
+  <div><b class="ab">2006</b><span>İlk ofisim</span></div>
+  <div><b class="ab">2021</b><span>RE/MAX ile ortaklık</span></div>
+  <div class="now"><b class="ab co">Bugün</b><span>RE/MAX Doğuş Broker / Owner</span></div>
  </div>
 </div></section>
 
