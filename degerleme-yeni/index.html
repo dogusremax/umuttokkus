@@ -253,6 +253,13 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .dip{margin:2px 0 0;font:500 12px/1.4 Manrope,sans-serif;color:#8A857C}
 .ilsol .ile{font:800 11px Manrope,sans-serif;letter-spacing:.12em;color:#FF4F2E}
 .pln{display:flex;flex-direction:column;gap:1px;font:800 10px Manrope,sans-serif;letter-spacing:.1em;color:#F1EDE6;background:#2A2A30;border-radius:8px;padding:5px 8px;align-self:flex-start}.pln i{font-style:normal;font-weight:600;letter-spacing:0;color:#B9B4AA;font-size:11px}
+.kdr{align-items:stretch;text-align:center;gap:6px}.kdr svg{width:100%;max-width:320px;margin:0 auto;display:block;overflow:visible}
+.kdr .kt{font:800 9px Manrope,sans-serif;letter-spacing:.1em;fill:#8A857C}
+.kdr .nd{transform-origin:150px 140px;transform:rotate(var(--a));animation:ndl 1.1s cubic-bezier(.2,.9,.25,1) both}
+@keyframes ndl{from{transform:rotate(-90deg)}to{transform:rotate(var(--a))}}
+.kdr .kb{font:900 26px/1.1 Archivo,sans-serif;letter-spacing:-.6px}.kdr .ks{font:600 12.5px Manrope,sans-serif;color:#B9B4AA}
+.kdr .ozs{margin-top:6px;text-align:left}
+@media (prefers-reduced-motion:reduce){.kdr .nd{animation:none}}
 </style>
 </head>
 <body>
@@ -423,7 +430,17 @@ EK.ilanList=()=>{const sr=S.sira||'etap',tlf=v=>new Intl.NumberFormat('tr-TR').f
   const st=(b,k)=>`<div><b>${b}</b><span>${k}</span></div>`;
   let ozet;
   if(u){const ucuz=A.filter(e=>e.tlm2>u).length,pah=A.filter(e=>e.tlm2<u).length,yuzde=A.length?Math.round(pah/A.length*100):0;
-    ozet=`<div class="ozt"><b class="oz1">${yuzde<=25?'Uygun fiyat bandında':yuzde<=75?'Piyasa aralığında':'Üst fiyat bandında'}</b><div class="ozs">${st(ucuz,'daha pahalı')}${st(pah,'daha ucuz')}${st(mg!=null?mg:'—','ort. gün')}</div></div>`}
+    const pc=mt?(u/mt-1)*100:0,ap=Math.abs(Math.round(pc)),cl=Math.max(-30,Math.min(30,pc)),ang=-90+((cl+30)/60)*180;
+    const pt=(r,p)=>{const a=(180-((p+30)/60)*180)*Math.PI/180;return (150+r*Math.cos(a)).toFixed(1)+' '+(140-r*Math.sin(a)).toFixed(1)};
+    const arc=(p1,p2,c)=>`<path d="M${pt(112,p1)} A112 112 0 0 1 ${pt(112,p2)}" fill="none" stroke="${c}" stroke-width="14" stroke-linecap="butt"/>`;
+    const etk=ap<1?'Piyasa ortancasında':pc>0?'Piyasanın %'+ap+' üzerinde':'Piyasanın %'+ap+' altında';
+    const bant=pc<-8?'Uygun fiyat bandında':pc<=8?'Piyasa aralığında':'Üst fiyat bandında';
+    ozet=`<div class="ozt kdr"><svg viewBox="0 0 300 160" role="img" aria-label="${etk}">${arc(-30,-8,'#4A4740')}${arc(-8,8,'#F1EDE6')}${arc(8,30,'#FF4F2E')}
+      <g stroke="#0D0D10" stroke-width="2.5">${[-8,8].map(p=>`<path d="M${pt(100,p)} L${pt(126,p)}"/>`).join('')}</g>
+      <g class="nd" style="--a:${ang.toFixed(1)}deg"><path d="M150 140 L146.5 140 L150 40 L153.5 140Z" fill="#FF4F2E"/><circle cx="150" cy="140" r="9" fill="#FF4F2E"/><circle cx="150" cy="140" r="3.5" fill="#0D0D10"/></g>
+      <text x="26" y="156" class="kt">−%30</text><text x="150" y="11" text-anchor="middle" class="kt">ORTANCA</text><text x="274" y="156" text-anchor="end" class="kt">+%30</text></svg>
+      <b class="kb">${etk}</b><span class="ks">${bant} · ortanca m² fiyatı ${tlf(mt)}</span>
+      <div class="ozs">${st(ucuz,'daha pahalı')}${st(pah,'daha ucuz')}${st(mg!=null?mg:'—','ort. gün')}</div></div>`}
   else ozet=`<div class="ozt"><b class="oz1">${A.length} yayında ilan</b><div class="ozs">${st(mt?new Intl.NumberFormat('tr-TR').format(Math.round(mt/1000))+' bin':'—','ort. m² fiyatı')}${st(mg!=null?mg:'—','ort. gün yayında')}</div></div>`;
   const items=A.map(e=>Object.assign({},e));
   if(u)items.push({sen:true,fiyat:fy,tlm2:u,m2:m2,etap:S.etap==='bilinmiyor'?'':S.etap,ayniEtap:true,kat:S.kat||''});
