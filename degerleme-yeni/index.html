@@ -355,7 +355,7 @@ const EK={
    <div class="guven"><b>${IK.telYok}Sonucu görmek için telefon gerekmez</b><span>Gerçek ilan verisi · Ücretsiz · Satış zorunluluğu yok</span></div>`},
  acilis(){const rows=[0,1,2,3,4].map(r=>{let it='';for(let n=2;n<=19;n++){it+=`<span class="${((n*3+r*5)%7===0||(n===5&&r===1))?'cx':((n*2+r*3)%11===0?'cs':'')}">${String(n).padStart(2,'0')}</span>`}return `<div class="mq m${r%2} ${r%2?'k':''}"><div>${it}${it}</div></div>`}).join('');
   return `<section class="ac"><div class="rows" aria-hidden="true">${rows}</div><div class="g1"></div><div class="g2"></div>
-   <div class="br"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:28px;width:auto;display:block"><small>EMLAK KONUT YENİ FİKİRTEPE</small></div>
+   <div class="br"><img src="/assets/dogus-logo.png" alt="Doğuş" style="height:28px;width:auto;display:block"><small>EMLAK KONUT <i style="color:#fff;font-style:italic">YENİ</i> FİKİRTEPE</small></div>
    <div class="yaz"><h1><span style="color:#fff">Dairenizin</span> gerçek değerini <span style="color:#fff">biliyor</span> musunuz<i>?</i></h1><p>Önce piyasada nerede durduğunuza bakın. Değerini birlikte konuşalım.</p></div></section>`},
  etap(){const E0=PROJE.filter(p=>p.ad.indexOf(EKAD)===0&&p.etap).sort((a,b)=>a.etap-b.etap),E=E0.length?E0:Array.from({length:18},(_,i)=>({etap:i+2}));
   return `<div class="kart"><div class="baslik"><span class="eyb">EMLAK KONUT YENİ FİKİRTEPE</span><h2>Daireniz hangi etapta?</h2></div>
