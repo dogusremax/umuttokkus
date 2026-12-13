@@ -302,7 +302,7 @@ const tr=s=>String(s||'').toLocaleLowerCase('tr-TR');
 const tl=n=>(Math.round(n/1e4)/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const tam=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tarih=d=>{if(!d)return '—';const[y,m,g]=String(d).slice(0,10).split('-');return `${+g} ${AY[m-1]} ${y}`};
-const Q=new URLSearchParams(location.search),UTM=[Q.get('utm_source')||'',Q.get('utm_medium')||'',Q.get('utm_campaign')||''].join('|').replace(/^\|+$/,'');
+const Q=new URLSearchParams(location.search);let UTM=[Q.get('utm_source')||'',Q.get('utm_medium')||'',Q.get('utm_campaign')||''].join('|').replace(/^\|+$/,'');const UTM0=UTM;
 const SID=Math.random().toString(36).slice(2,12);
 const DID=(()=>{try{let d=localStorage.getItem('fkdid');if(!d){d=Math.random().toString(36).slice(2,14)+Date.now().toString(36);localStorage.setItem('fkdid',d)}return d}catch(e){return SID+SID}})();const MUAF=/[?&]sinirsiz=umut-test-1213/.test(location.search)?'umut-test-1213':'';   // oturumluk, saklanmaz
 const api=b=>window.TEST_API?window.TEST_API(Object.assign({action:'pd'},b)):fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd',onz:window.ONZ},b))}).then(r=>r.json());
@@ -319,7 +319,7 @@ const NIYET=[['merak','Sadece değerini merak ediyorum.'],['dogruFiyat','Doğru 
 const ZAMAN=['Sabah','Öğle','Akşam','Fark etmez'];
 const EKAD='Emlak Konut Yeni Fikirtepe';
 // durum
-const S={ekran:'acilis',menu:false,ara:'',site:{ad:EKAD,ek:true,alt:'Etap seçeceksiniz'},etap:'',oda:'',m2:'',kat:'',giris:false,niyet:'',ad:'',tel:'',izin:false,pazarlama:false,zaman:'',sonuc:null,kayit:null,talep:null,yuk:false,hata:'',m2Hata:false,alanHata:{}};
+const S={tur:'S',ekran:'acilis',menu:false,ara:'',site:{ad:EKAD,ek:true,alt:'Etap seçeceksiniz'},etap:'',oda:'',m2:'',kat:'',giris:false,niyet:'',ad:'',tel:'',izin:false,pazarlama:false,zaman:'',sonuc:null,kayit:null,talep:null,yuk:false,hata:'',m2Hata:false,alanHata:{}};
 let PROJE=[],HUKUK=null;
 const SITELER=()=>{const ek=PROJE.filter(p=>p.etap&&p.ad.indexOf(EKAD)===0),dig=PROJE.filter(p=>!(p.etap&&p.ad.indexOf(EKAD)===0));
   const one=['Nuhoğlu Yenitepe','Şua Elite Concept'];dig.sort((a,b)=>(one.indexOf(b.ad)>-1)-(one.indexOf(a.ad)>-1)||a.ad.localeCompare(b.ad,'tr'));
@@ -387,9 +387,9 @@ const EK={
  sonucB(){const s=S.sonuc&&S.sonuc.satis;
   return `<div class="kart"><div class="baslik" style="gap:2px;${(S.ilanlar&&S.ilanlar.length)?'display:none':''}"><span class="ust-not">İLAN PİYASASI</span><span>${esc([siteAd(),S.oda,S.m2?S.m2+' m²':'',katAd()].filter(Boolean).join(' · '))}</span></div>
    ${(S.ilanlar&&S.ilanlar.length)?EK.ilanList():''}
-   ${(S.ilanlar&&S.ilanlar.length)?'':'<h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">Size tahmini bir rakam vermek istemiyorum.</h2>'}
-   ${(S.ilanlar&&S.ilanlar.length)?'':`<p class="metin">${S.site&&S.site.yok?'Siteniz henüz veri tabanımızda tanımlı değil.':S.etap==='bilinmiyor'?'Etap bilinmeden güvenilir bir karşılaştırma yapılamaz.':'Sitenizdeki güncel emsal sayısı güvenilir bir değerleme yapmak için yeterli değil.'}</p>`}
-   ${(S.ilanlar&&S.ilanlar.length)?'':'<p class="metin">Mülkünüzün gerçek değerini ilan fiyatlarına bakmadan, yerinde ve emsal satışlarla birlikte konuşabiliriz.</p>'}
+   ${(S.ilanlar&&S.ilanlar.length)?'':'<h2 style="font-size:24px;line-height:1.12;letter-spacing:-.02em">Bu oda tipinde şu an yayında ilan yok.</h2>'}
+   ${(S.ilanlar&&S.ilanlar.length)?'':`<p class="metin">${S.site&&S.site.yok?'Siteniz henüz veri tabanımızda tanımlı değil.':S.etap==='bilinmiyor'?'Etap bilinmeden güvenilir bir karşılaştırma yapılamaz.':'Karşılaştırabileceğimiz kadar ilan yok.'}</p>`}
+   ${(S.ilanlar&&S.ilanlar.length)?'':`<p class="metin">Fiyatı piyasa koşullarına göre birlikte konuşabiliriz.</p><div style="text-align:center"><a class="stb" href="https://wa.me/${WA}" target="_blank" rel="noopener" style="display:inline-flex;width:auto;min-height:0;height:42px;padding:0 20px;align-self:center;margin:6px auto 0;animation:none;align-items:center;justify-content:center;gap:9px;text-decoration:none;background:rgba(37,211,102,.10);color:#7fe3a5;border:1px solid rgba(37,211,102,.45);border-radius:12px;font-weight:600;font-size:14px;letter-spacing:.03em;box-shadow:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fd88a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.3 2.4 2.3 4.4 4.7 4.8l1.3-1.3-2-1-.9.7a3.6 3.6 0 0 1-1.5-1.5l.7-.9-1-2z" fill="#4fd88a" stroke="none"/></svg>WhatsApp'tan yazın</a></div>`}
 
    <span class="imza">UMUT TOKKUŞ · RE/MAX DOĞUŞ BROKER</span></div>`},
  kayit(){const y=yetersizYol(),h=S.alanHata;
@@ -491,7 +491,7 @@ EK.ilanList=()=>{const sr=S.sira||'fiyat',tlf=v=>new Intl.NumberFormat('tr-TR').
   <p class="dip">Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.</p></div>`};
 // alt çubuk
 function alt(){const E=S.ekran;
-  if(E==='acilis')return `<button class="dugme" data-a="basla">Etabımı seçeceğim →</button><span class="altnot">Sonucu görmek için telefon gerekmez</span>`;
+  if(E==='acilis')return `<div class="ikili"><button class="dugme" data-a="basla" data-v="S">Satılık</button><button class="dugme" data-a="basla" data-v="K" style="background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none">Kiralık</button></div><span class="altnot">Önce satılık mı kiralık mı seçin · telefon gerekmez</span>`;
   if(E==='talep')return `<div class="ikili"><a href="tel:${TEL}">Hemen arayın</a><a href="https://wa.me/${WA}" target="_blank" rel="noopener">WhatsApp</a></div>`;
   const y=yetersizYol(),soru=['site','etap','oda','m2'].includes(E);
   const yazi={site:'Devam',etap:'Devam',oda:'İlanlarda yerimi göster',m2:'İlanlarda yerimi göster',sonucA:'Ücretsiz özel raporumu aç',sonucB:'Değerleme için beni arayın',kayit:y?'Değerleme için beni arayın':'Özel raporumu oluştur',niyet:y?'Talebimi tamamla':'Raporumu göster'}[E];
@@ -500,7 +500,23 @@ function alt(){const E=S.ekran;
    ${soru?`<a class="altlink" href="tel:${TEL}">Umut Tokkuş ile görüşün</a>`:''}${not?`<span class="altnot">${not}</span>`:''}${E==='niyet'?'<button class="gec" data-a="gec">Şimdilik geç</button>':''}`}
 const kayitTamam=()=>S.ad.trim().length>2&&S.tel.replace(/\D/g,'').length>=10;
 function pasif(){const E=S.ekran;return (E==='site'&&!S.site)||(E==='etap'&&!S.etap)||(E==='oda'&&!S.oda)||(E==='kayit'&&!kayitTamam())}
-function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||S.ekran==='sonucB')?'':`<div class="ic2">${alt()}</div>`;
+const KV=[["Dairenizin</span> gerçek değerini <span style=\"color:#fff\">biliyor</span> musunuz","Kiralık</span> dairenizin ilanlarda yeri <span style=\"color:#fff\">nerede</span>"],
+["Önce piyasada nerede durduğunuza bakın. Değerini birlikte konuşalım.","Önce piyasada nerede durduğunuza bakın. Kirasını birlikte konuşalım."],
+["FİKİRTEPE · İLAN PİYASASI","FİKİRTEPE · KİRALIK İLAN PİYASASI"],["YENİ FİKİRTEPE · İLAN PİYASASI","YENİ FİKİRTEPE · KİRALIK İLANLAR"],
+["Satış fiyatı konusunda","Kira bedeli konusunda"],["Aklımda bir fiyat var","Aklımda bir kira var"],["Aklınızdaki satış fiyatı","Aklınızdaki aylık kira"],["ör. 15.500.000","ör. 55.000"],
+["DEĞER HESAPLANIYOR","İLANLAR TARANIYOR"],["Emlak Konut emsalleri tarandı","Emlak Konut kiralık ilanları tarandı"],["Fiyat geçmişi ve ödeme biçimi ayıklandı","Aynı etap ve oda tipi ayıklandı"],["Kapanan satışlarla karşılaştırılıyor","Yayın süreleri karşılaştırılıyor"],["Güven düzeyi belirleniyor","Sıralama hazırlanıyor"],
+["Fiyatınız bu ilanlardan yüksek","Kiranız bu ilanlardan yüksek"],["Fiyatınız bu ilanlardan düşük","Kiranız bu ilanlardan düşük"],["Fiyatınız piyasada nerede?","Kiranız piyasada nerede?"],
+["UMUT TOKKUŞ · SATIŞ YORUMU","UMUT TOKKUŞ · KİRA YORUMU"],["Bu ilanlar arasında nerede durmanız gerektiğini söyleyeyim.","Bu ilanlar arasında kiranızı nerede tutmanız gerektiğini söyleyeyim."],
+["Bu fiyatla dairenizin bekleyenler arasında kalma riski var.","Bu kirayla dairenizin boş kalma riski var."],["Bu fiyatla dairenizi değerinin altında satma riskiniz var.","Bu kirayla dairenizi değerinin altında kiralama riskiniz var."],
+["Fiyatınız piyasada. Ama satılan ile bekleyen arasındaki fark başka yerde.","Kiranız piyasada. Ama kiralanan ile boş bekleyen arasındaki fark başka yerde."],
+["gündür satılamıyor. Sebebini konuşalım.","gündür kiracı bulamıyor. Sebebini konuşalım."],["Rakiplerinizden hangisi alıcıyı sizden çekiyor?","Rakiplerinizden hangisi kiracıyı sizden çekiyor?"],
+["Fiyatınızı hangi eşikte konumlandırmalısınız?","Kirayı hangi eşikte konumlandırmalısınız?"],["Fiyatı ne kadar indirirseniz alıcı gelir?","Kirayı ne kadar indirirseniz kiracı gelir?"],["Fiyatı ne kadar yükseltebilirsiniz?","Kirayı ne kadar yükseltebilirsiniz?"],["Fiyatınızı sabit tutarak satmanın yolu ne?","Kirayı sabit tutarak kiralamanın yolu ne?"],
+["Dairenizin gerçekçi satış süresi ne, neye bağlı?","Dairenizin gerçekçi kira bedeli ve kiralanma süresi ne, neye bağlı?"],
+["<b>Profesyonel gerçek değerleme, piyasa analizi, pazarlama faaliyetleri ve satışa giden yol</b> için","<b>Profesyonel kira değerlemesi, piyasa analizi, kiracı bulma ve kiralama süreci</b> için"],
+["Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.","Bu bir değerleme değil; yayındaki kiralık ilan bedelleridir."],["gündür satışta.","gündür yayında."],
+["Bu oda tipinde şu an yayında ilan yok.","Bu oda tipinde şu an yayında kiralık ilan yok."],["Fiyatı piyasa koşullarına göre","Kira bedelini piyasa koşullarına göre"]];
+const kv=h=>{if(S.tur!=='K')return h;for(const [a,b] of KV)h=h.split(a).join(b);return h.replace(/(<b class="ilf">[^<]*)<\/b>/g,'$1<small style="font:700 13px Manrope,sans-serif;color:#B9B4AA"> /ay</small></b>')};
+function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=kv(ust());$('ic').innerHTML=kv(S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]());$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||S.ekran==='sonucB')?'':`<div class="ic2">${kv(alt())}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan()}
 function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=true;const p=a.selectionStart;ciz();const b=$('ara');b.focus();b.setSelectionRange(p,p)};a.onfocus=()=>{if(!S.menu){S.menu=true;ciz();const b=$('ara');b.focus()}}}
   const fz=$('fyt');if(fz)fz.oninput=()=>{const d=fz.value.replace(/\D/g,'').slice(0,10);S.fiyat=d?+d:0;fz.value=d?new Intl.NumberFormat('tr-TR').format(d):''};
@@ -510,7 +526,7 @@ function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=tru
   ['izin','pazarlama'].forEach(n=>{const e=$(n);if(e)e.onchange=()=>{S[n]=e.checked}})}
 document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,v=t.dataset.v;
   if(a==='geri')return geri();
-  if(a==='basla')return git('etap');
+  if(a==='basla'){S.tur=v==='K'?'K':'S';UTM=(S.tur==='K'?'kiralik|':'')+UTM0;return git('etap')}
   if(a==='sira'){S.sira=v;ciz();return}
   if(a==='tum'){if(!S.acik){S.donus='tum';return git('kayit')}S.tum=true;ciz();return}
   if(a==='kayitGit'){S.donus='limit';return git('kayit')}
@@ -531,9 +547,9 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest('[data-a]
 async function ileri(){const E=S.ekran;
   if(E==='site')return git(ekMi()?'etap':'oda');
   if(E==='etap')return git('oda');
-  if(E==='oda'){if(!S.oda)return;if(!S.fikir||(S.fikir==='var'&&!(+S.fiyat>=500000))){S.fiyatHata=true;return ciz()}S.m2Yok=true;S.m2=({'1+1':'60','2+1':'95','3+1':'130','4+1':'170','5+1':'210','5+1 üzeri':'260'})[S.oda]||'130';
+  if(E==='oda'){if(!S.oda)return;if(!S.fikir||(S.fikir==='var'&&!(+S.fiyat>=(S.tur==='K'?5000:500000)))){S.fiyatHata=true;return ciz()}S.m2Yok=true;S.m2=({'1+1':'60','2+1':'95','3+1':'130','4+1':'170','5+1':'210','5+1 üzeri':'260'})[S.oda]||'130';
     if(yetersizYol()){S.sonuc=null;olay('analizBasla');return git('sonucB')}
-    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();for(let w=0;w<40&&!PROJE.length;w++)await new Promise(z=>setTimeout(z,150));let r;try{r=await api({islem:'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID,did:DID,muaf:MUAF})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
+    olay('analizBasla');const t0=Date.now();S.yuk=true;S.hata='';ciz();for(let w=0;w<40&&!PROJE.length;w++)await new Promise(z=>setTimeout(z,150));let r;try{r=await api({islem:S.tur==='K'?'fkKira':'fkHizli',projeId:projeId(),oda:S.oda==='5+1 üzeri'?'6+1':S.oda,m2:S.m2,kat:S.giris?'giris':S.kat,kullanim:S.kullanim||'',utm:UTM,sid:SID,did:DID,muaf:MUAF})}catch(e){r={ok:false,hata:'Bağlantı kurulamadı. Lütfen tekrar deneyin.'}}
     if(r&&r.limit){S.yuk=false;S.limit=true;S.donus='limit';return git('limit')}
     await new Promise(z=>setTimeout(z,Math.max(0,3600-(Date.now()-t0))));S.yuk=false;if(!r.ok){S.hata=r.hata||'Hesaplanamadı.';return ciz()}
     S.ilanlar=r.ilanlar||[];S.sonuc=r.sonuc;S.sonuc.proje=r.proje;if(S.sonuc.satis&&/komşu oda/i.test(String(S.sonuc.satis.kapsam||'')))S.sonuc.satis.yeterli=false;if(S.ilanlar&&S.ilanlar.length&&S.sonuc.satis)S.sonuc.satis.yeterli=false;return git(r.sonuc.satis.yeterli?'sonucA':'sonucB')}
