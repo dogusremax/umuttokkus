@@ -464,7 +464,7 @@ EK.ilanList=()=>{const sr=S.sira||'fiyat',tlf=v=>new Intl.NumberFormat('tr-TR').
       <text x="26" y="156" class="kt">−%30</text><text x="150" y="11" text-anchor="middle" class="kt">ORTANCA</text><text x="274" y="156" text-anchor="end" class="kt">+%30</text></svg>
       <b class="kb">${etk}</b><span class="ks">${bant} · ${S.m2Yok?'ortanca ilan fiyatı':'ortanca m² fiyatı'} ${tlf(mt)}</span>
       <div class="ozs">${st(ucuz,'daha pahalı')}${st(pah,'daha ucuz')}${st(mg!=null?mg:'—','ort. gün')}</div></div>`}
-  else ozet=`<div class="ozt"><b class="oz1">${A.length} yayında ilan</b><div class="ozs">${st(mt?(S.m2Yok?(Math.round(mt/1e5)/10).toLocaleString('tr-TR')+' mn':new Intl.NumberFormat('tr-TR').format(Math.round(mt/1000))+' bin'):'—',S.m2Yok?'ort. fiyat (TL)':'ort. m² fiyatı')}${st(mg!=null?mg:'—','ort. gün yayında')}</div></div>`;
+  else ozet=`<div class="ozt"><b class="oz1">${A.length} yayında ilan</b><div class="ozs">${st(mt?(S.tur==='K'?new Intl.NumberFormat('tr-TR').format(Math.round(mt/1000))+' bin':S.m2Yok?(Math.round(mt/1e5)/10).toLocaleString('tr-TR')+' mn':new Intl.NumberFormat('tr-TR').format(Math.round(mt/1000))+' bin'):'—',S.m2Yok?'ort. fiyat (TL)':'ort. m² fiyatı')}${st(mg!=null?mg:'—','ort. gün yayında')}</div></div>`;
   const items=A.map(e=>Object.assign({},e));
   if(u)items.push({sen:true,fiyat:fy,tlm2:u,m2:m2,etap:S.etap==='bilinmiyor'?'':S.etap,ayniEtap:true,kat:S.kat||''});
   const K={etap:(a,b)=>(b.sen?1:0)-(a.sen?1:0)||(b.ayniEtap-a.ayniEtap)||(+a.etap-+b.etap)||(a.fiyat-b.fiyat),fiyat:(a,b)=>shw(a)-shw(b),m2:(a,b)=>shw(a)/(a.m2||1)-shw(b)/(b.m2||1),gun:(a,b)=>(b.gun||0)-(a.gun||0)};
@@ -514,7 +514,7 @@ const KV=[["Dairenizin</span> gerçek değerini <span style=\"color:#fff\">biliy
 ["Dairenizin gerçekçi satış süresi ne, neye bağlı?","Dairenizin gerçekçi kira bedeli ve kiralanma süresi ne, neye bağlı?"],
 ["<b>Profesyonel gerçek değerleme, piyasa analizi, pazarlama faaliyetleri ve satışa giden yol</b> için","<b>Profesyonel kira değerlemesi, piyasa analizi, kiracı bulma ve kiralama süreci</b> için"],
 ["Bu bir değerleme değil; yayındaki ilan fiyatlarıdır.","Bu bir değerleme değil; yayındaki kiralık ilan bedelleridir."],["gündür satışta.","gündür yayında."],
-["Bu oda tipinde şu an yayında ilan yok.","Bu oda tipinde şu an yayında kiralık ilan yok."],["Fiyatı piyasa koşullarına göre","Kira bedelini piyasa koşullarına göre"]];
+["ort. fiyat (TL)","ort. kira (TL/ay)"],["Bu oda tipinde şu an yayında ilan yok.","Bu oda tipinde şu an yayında kiralık ilan yok."],["Fiyatı piyasa koşullarına göre","Kira bedelini piyasa koşullarına göre"]];
 const kv=h=>{if(S.tur!=='K')return h;for(const [a,b] of KV)h=h.split(a).join(b);return h.replace(/(<b class="ilf">[^<]*)<\/b>/g,'$1<small style="font:700 13px Manrope,sans-serif;color:#B9B4AA"> /ay</small></b>')};
 function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=kv(ust());$('ic').innerHTML=kv(S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]());$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||S.ekran==='sonucB')?'':`<div class="ic2">${kv(alt())}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan()}
