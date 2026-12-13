@@ -368,7 +368,7 @@ const tam=n=>Math.round(n).toLocaleString('tr-TR')+' TL';
 const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tarih=d=>{if(!d)return '—';const[y,m,g]=String(d).slice(0,10).split('-');return `${+g} ${AY[m-1]} ${y}`};
 const Q=new URLSearchParams(location.search),UTM=[Q.get('utm_source')||'',Q.get('utm_medium')||'',Q.get('utm_campaign')||''].join('|').replace(/^\|+$/,'');
 const SID=Math.random().toString(36).slice(2,12);
-const DID=(()=>{try{let d=localStorage.getItem('fkdid');if(!d){d=Math.random().toString(36).slice(2,14)+Date.now().toString(36);localStorage.setItem('fkdid',d)}return d}catch(e){return SID+SID}})();const MUAF='umut-test-1213';   /* TEST: sorgu sınırı kapalı. CANLIYA ALIRKEN eski satıra dön: /[?&]sinirsiz=umut-test-1213/.test(location.search)?'umut-test-1213':'' */   // oturumluk, saklanmaz
+const DID=(()=>{try{let d=localStorage.getItem('fkdid');if(!d){d=Math.random().toString(36).slice(2,14)+Date.now().toString(36);localStorage.setItem('fkdid',d)}return d}catch(e){return SID+SID}})();const MUAF=/[?&]sinirsiz=umut-test-1213/.test(location.search)?'umut-test-1213':'';   // oturumluk, saklanmaz
 const api=b=>window.TEST_API?window.TEST_API(Object.assign({action:'pd'},b)):fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:'pd',onz:window.ONZ},b))}).then(r=>r.json());
 const olay=o=>{if(window.TEST_API)return;try{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pd',islem:'fkOlay',sid:SID,olay:o,utm:UTM}),keepalive:true})}catch(e){}};
 olay('ziyaret');
