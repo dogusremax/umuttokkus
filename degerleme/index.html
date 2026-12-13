@@ -499,7 +499,7 @@ function alt(){const E=S.ekran;
    ${soru?`<a class="altlink" href="tel:${TEL}">Umut Tokkuş ile görüşün</a>`:''}${not?`<span class="altnot">${not}</span>`:''}${E==='niyet'?'<button class="gec" data-a="gec">Şimdilik geç</button>':''}`}
 const kayitTamam=()=>S.ad.trim().length>2&&S.tel.replace(/\D/g,'').length>=10;
 function pasif(){const E=S.ekran;return (E==='site'&&!S.site)||(E==='etap'&&!S.etap)||(E==='oda'&&!S.oda)||(E==='kayit'&&!kayitTamam())}
-function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||(S.acik&&S.ekran==='sonucB'))?'':`<div class="ic2">${alt()}</div>`;
+function ciz(){$('ic').classList.toggle('acil',S.ekran==='acilis');$('ic').classList.toggle('yeni',ANIM);$('ust').innerHTML=ust();$('ic').innerHTML=S.yuk&&S.ekran==='oda'?EK.hesap():EK[S.ekran]();$('ust').style.display=(S.yuk&&S.ekran==='oda')?'none':'';$('alt').innerHTML=((S.yuk&&S.ekran==='oda')||S.ekran==='limit'||S.ekran==='sonucB')?'':`<div class="ic2">${alt()}</div>`;
   requestAnimationFrame(()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));baglan()}
 function baglan(){const a=$('ara');if(a){a.oninput=()=>{S.ara=a.value;S.menu=true;const p=a.selectionStart;ciz();const b=$('ara');b.focus();b.setSelectionRange(p,p)};a.onfocus=()=>{if(!S.menu){S.menu=true;ciz();const b=$('ara');b.focus()}}}
   const fz=$('fyt');if(fz)fz.oninput=()=>{const d=fz.value.replace(/\D/g,'').slice(0,10);S.fiyat=d?+d:0;fz.value=d?new Intl.NumberFormat('tr-TR').format(d):''};
