@@ -11,6 +11,7 @@
 <link rel="icon" href="https://dogusportal.com/assets/app-ikon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(/assets/fonts/montserrat-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -182,7 +183,7 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .ic.acil{padding:0}
 .ac{position:relative;min-height:calc(100dvh - 34px);overflow:hidden}
 .ac .rows{position:absolute;left:0;right:0;top:70px}
-.ac .mq{height:128px;overflow:hidden;white-space:nowrap;font:900 128px/128px Montserrat,sans-serif;letter-spacing:-4px}
+.ac .mq{height:128px;overflow:hidden;white-space:nowrap;font:900 128px/128px Archivo,Montserrat,sans-serif;letter-spacing:-4px}
 .ac .mq div{display:inline-block}
 .ac .mq span{color:transparent;-webkit-text-stroke:2px #FF4F2E;margin-right:26px}
 .ac .mq.k span{-webkit-text-stroke-color:#F1EDE6}
@@ -592,7 +593,7 @@ api({islem:'fkProjeler',bolge:'fikirtepe'}).then(j=>{PROJE=j.projeler||[];HUKUK=
 addEventListener('resize',()=>document.documentElement.style.setProperty('--alt-h',$('alt').offsetHeight+'px'));
 ciz();
 (function(){const ok=()=>document.documentElement.classList.add('fok');
- const yuk=['700 40px Montserrat','500 16px Montserrat','400 16px Montserrat'].map(f=>document.fonts?document.fonts.load(f):Promise.resolve());
+ const yuk=['900 40px Archivo','700 40px Montserrat','500 16px Montserrat','400 16px Montserrat'].map(f=>document.fonts?document.fonts.load(f):Promise.resolve());
  Promise.race([Promise.all(yuk),new Promise(z=>setTimeout(z,1500))]).then(ok,ok);setTimeout(ok,2000)})();
 })();
 </script>
