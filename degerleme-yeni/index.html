@@ -476,8 +476,8 @@ EK.ilanList=()=>{const sr=S.sira||'fiyat',tlf=v=>new Intl.NumberFormat('tr-TR').
   const mad=[uzunG?`Rakiplerinizden biri ${uzunG} gündür satılamıyor. Sebebini konuşalım.`:'Rakiplerinizden hangisi alıcıyı sizden çekiyor?',pcx==null?'Fiyatınızı hangi eşikte konumlandırmalısınız?':pcx>8?'Fiyatı ne kadar indirirseniz alıcı gelir?':pcx<-8?'Fiyatı ne kadar yükseltebilirsiniz?':'Fiyatınızı sabit tutarak satmanın yolu ne?','Dairenizin gerçekçi satış süresi ne, neye bağlı?'];
   const strat=`<div class="stk"><span class="ile">UMUT TOKKUŞ · SATIŞ YORUMU</span><h3>${bas}</h3>
    ${mad.map(x=>`<div class="stl">${lock}<span>${x}</span></div>`).join('')}
-   <p>Cevaplar kilitli. <b>Profesyonel gerçek değerleme, piyasa analizi, pazarlama faaliyetleri ve satışa giden yol</b> için beni arayın; 10 dakikada anlatırım. Ücretsiz, satış zorunluluğu yok.</p>
-   <button class="stb" data-a="ileri">Beni arayın</button></div>`;
+   <p><b>Profesyonel gerçek değerleme, piyasa analizi, pazarlama faaliyetleri ve satışa giden yol</b> için hemen WhatsApp hattımızdan yazın.</p>
+   <a class="stb" href="https://wa.me/${WA}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">WhatsApp'tan yazın</a></div>`;
   return `<div class="il"><h2 class="ilh">${u?'Fiyatınız piyasada nerede?':'Alternatif ilanlar'}</h2>${ozet}
   <div class="bol"><b>${yBas}</b><span>${ySp}</span></div>
   <div class="ill">${yak.map(kart).join('')}</div>${strat}
