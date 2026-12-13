@@ -278,6 +278,11 @@ dialog{background:#15151A;color:#F1EDE6}.donen{border-color:#2A2A30;border-top-c
 .tumb{height:58px!important;background:#FF4F2E!important;border:0!important;color:#0D0D10!important;font:900 16px Archivo,sans-serif!important;box-shadow:0 8px 24px -8px rgba(255,79,46,.6)!important}.tumb em{font-style:normal;font-size:22px;margin-right:4px}.tumb span{color:#0D0D10!important}
 .acikn{border:1px solid #FF4F2E;background:#2a1510;border-radius:14px;padding:12px 14px;font:700 14px Manrope,DM,sans-serif;color:#F1EDE6;margin-bottom:12px}
 .ilc .ilf{color:#fff!important}.ilc .ile{color:#8F8A80!important}.ilc .dlt{color:#E6E1D8!important;font-weight:600!important}
+.dmg{position:relative;overflow:hidden;animation:dmgg 2s ease-in-out infinite!important}
+.dmg::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:dmgs 3.2s ease-in-out infinite}
+@keyframes dmgg{0%,100%{box-shadow:0 0 6px 0 rgba(255,79,46,.45)}50%{box-shadow:0 0 22px 5px rgba(255,120,70,.85)}}
+@keyframes dmgs{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.dmg,.dmg::after{animation:none!important}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-FFY1SX16HJ"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FFY1SX16HJ");</script></head>
 <body>
